@@ -5,7 +5,6 @@ import { slugify } from '@/lib/slug'
 import { TopLevelWrapper } from '@/app/ui/topLevelWrapper/TopLevelWrapper'
 import recipes from '../../../../public/data/recipes.json'
 import { buildRecipeJsonLd } from '@/lib/recipeJsonLd'
-import { RecordView } from '@/app/ui/favorites/RecordView'
 
 type RouteParams = { category: string; slug: string }
 
@@ -46,7 +45,6 @@ export default async function Page({ params }: { params: RouteParams }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <RecordView id={recipe[0].id} />
       {/* key: al cambiar de receta se reinician los comensales */}
       <DetailsPage key={recipe[0].id} recipe={recipe} />
     </TopLevelWrapper>
