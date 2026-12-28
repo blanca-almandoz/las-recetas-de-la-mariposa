@@ -1,5 +1,5 @@
 import recipes from '../public/data/recipes.json'
-import { searchRecipes } from '@/lib/utils'
+import { searchRecipes } from '@/lib/search'
 import { CategoriesWrapper } from './ui/categories/CategoriesWrapper'
 import { SectionsWrapper } from './ui/sections/SectionsWrapper'
 import { CardContainer } from './ui/card/CardContainer'
