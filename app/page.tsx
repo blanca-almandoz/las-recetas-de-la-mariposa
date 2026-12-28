@@ -38,7 +38,7 @@ export default function Home() {
   return (
     <div className={mobileSidePadding}>
       <CategoriesWrapper />
-      <Shelf kind="favorites" title="Tus favoritos" recipes={cardsIndex} />
+      <Shelf title="Tus favoritos" recipes={cardsIndex} />
       <CardContainer recipes={recent} hasTitle hasHorizontalScroll />
       <SectionsWrapper />
       <IntroContainer />
