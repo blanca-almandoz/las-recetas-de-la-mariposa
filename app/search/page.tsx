@@ -1,5 +1,5 @@
 import recipes from '../../public/data/recipes.json'
-import { searchRecipes } from '@/lib/utils'
+import { searchRecipes } from '@/lib/search'
 import { Card } from '../ui/card/Card'
 import { TopLevelWrapper } from '../ui/topLevelWrapper/TopLevelWrapper'
 import { wrapperContent, mobileSidePadding } from '../ui/topLevelWrapper/styles.css'

@@ -1,5 +1,6 @@
 import recipes from '../../../public/data/recipes.json'
-import { fetchRecipesByCategory, searchRecipes } from '../../../lib/utils'
+import { fetchRecipesByCategory } from '../../../lib/utils'
+import { searchRecipes } from '../../../lib/search'
 import { CardContainer } from '@/app/ui/card/CardContainer'
 import { CATEGORIES, CATEGORY_LABELS } from '@/lib/categories'
 
