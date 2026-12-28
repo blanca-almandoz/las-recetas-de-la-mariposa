@@ -14,8 +14,11 @@ import {
 import { timeConvert } from '@/lib/utils'
 import { CardType } from '@/lib/types'
 import { BLUR_DATA_URL } from '@/lib/image'
+import { FavoriteButton } from '../favorites/FavoriteButton'
+import { favSlot } from '../favorites/styles.css'
 
 const Card = ({
+  id,
   title,
   time,
   image,
@@ -25,6 +28,9 @@ const Card = ({
   return (
     <Link href={{ pathname: pathname }}>
       <div className={cardWrapper}>
+        <div className={favSlot}>
+          <FavoriteButton id={id} title={title} />
+        </div>
         <div className={cardImage}>
           <Image
             src={image || '/images/default.svg'}

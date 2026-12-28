@@ -7,6 +7,7 @@ import { themeClass } from '@/theme.css'
 import clsx from 'clsx'
 import { montserrat } from './ui/fonts'
 import { SearchProvider } from './ui/search/useSearch'
+import { FavoritesProvider } from './ui/favorites/FavoritesProvider'
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from '@/lib/site'
 
 export const metadata = {
@@ -35,14 +36,16 @@ export default function RootLayout({ children }) {
           flexDirection: 'column',
         }}
       >
-        <SearchProvider>
-          <Header />
-          <div style={{ flex: 1, width: '100%' }}>
-            {children}
-            <Analytics />
-          </div>
-          <Footer />
-        </SearchProvider>
+        <FavoritesProvider>
+          <SearchProvider>
+            <Header />
+            <div style={{ flex: 1, width: '100%' }}>
+              {children}
+              <Analytics />
+            </div>
+            <Footer />
+          </SearchProvider>
+        </FavoritesProvider>
       </body>
     </html>
   )
