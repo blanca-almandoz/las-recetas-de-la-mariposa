@@ -4,11 +4,24 @@ import { CategoriesWrapper } from './ui/categories/CategoriesWrapper'
 import { SectionsWrapper } from './ui/sections/SectionsWrapper'
 import { CardContainer } from './ui/card/CardContainer'
 import { IntroContainer } from './(overview)/IntroContainer'
+import { Shelf } from './ui/favorites/Shelf'
 import { mobileSidePadding } from './ui/topLevelWrapper/styles.css'
 
 interface DateItem {
   date: string
 }
+
+// Datos mínimos de tarjeta para las estanterías de favoritos/recientes.
+// Se pasan desde el servidor para que el cliente pueda resolver cualquier id
+// sin importar el JSON completo de recetas en el bundle del navegador.
+const cardsIndex = recipes.map((r) => ({
+  id: r.id,
+  title: r.title,
+  time: r.time,
+  image: r.image,
+  category: r.category,
+  difficulty: r.difficulty,
+}))
 
 export default function Home() {
   const recent = searchRecipes('', recipes)
@@ -26,6 +39,8 @@ export default function Home() {
     <div className={mobileSidePadding}>
       <CategoriesWrapper />
       <SectionsWrapper />
+      <Shelf kind="favorites" title="Tus favoritos" recipes={cardsIndex} />
+      <Shelf kind="recent" title="Vistos recientemente" recipes={cardsIndex} />
       <CardContainer recipes={recent} hasTitle hasHorizontalScroll />
       <IntroContainer />
     </div>

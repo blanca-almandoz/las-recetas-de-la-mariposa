@@ -22,6 +22,8 @@ import { DetailsPageType, ListedItemsType } from '@/lib/types'
 import { Information } from './Information'
 import { PortionsControl } from './PortionsControl'
 import { BackButton } from './BackButton'
+import { FavoriteButton } from '../favorites/FavoriteButton'
+import { favSlot } from '../favorites/styles.css'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { DetailsPageAnimations } from '../animations/DetailsPageAnimations'
 import { BLUR_DATA_URL } from '@/lib/image'
@@ -67,8 +69,16 @@ const ListedItems = ({
 }
 
 const DetailsPage = ({ recipe }: DetailsPageType) => {
-  const { title, ingredients, steps, image, imageComment, portions, category } =
-    recipe[0]
+  const {
+    id,
+    title,
+    ingredients,
+    steps,
+    image,
+    imageComment,
+    portions,
+    category,
+  } = recipe[0]
 
   // El escalado no existe en postres, y solo se ofrece si la base es 2, 4, 6 u 8 comensales.
   const basePortions = parsePortions(portions)
@@ -93,7 +103,7 @@ const DetailsPage = ({ recipe }: DetailsPageType) => {
 
   const ImageComponent = () => (
     <div className={recipeWrapperImage}>
-      <div className={recipeContentImage}>
+      <div className={recipeContentImage} style={{ position: 'relative' }}>
         <Image
           src={image || '/images/default.svg'}
           width={0}
@@ -105,6 +115,9 @@ const DetailsPage = ({ recipe }: DetailsPageType) => {
           className={recipeImage}
           alt={title}
         />
+        <div className={favSlot}>
+          <FavoriteButton id={id} title={title} />
+        </div>
       </div>
       {imageComment && (
         <div className={recipeCommentImage}>{imageComment}</div>
