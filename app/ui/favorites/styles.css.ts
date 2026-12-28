@@ -79,11 +79,25 @@ export const carousel = style({
 })
 
 export const carouselItem = style({
-  flex: '0 0 270px',
+  flex: '0 0 185px',
   scrollSnapAlign: 'start',
   '@media': {
     'screen and (max-width: 639px)': {
-      flex: '0 0 70%',
+      flex: '0 0 150px',
+    },
+  },
+})
+
+// Rejilla compacta para las estanterías con 4 recetas o menos: columnas más
+// estrechas que la rejilla general del home, para que las tarjetas se vean
+// más pequeñas.
+export const shelfGrid = style({
+  display: 'grid',
+  gridTemplateColumns: 'repeat(auto-fill, minmax(170px, 185px))',
+  gap: 16,
+  '@media': {
+    'screen and (max-width: 639px)': {
+      gridTemplateColumns: 'repeat(2, 1fr)',
     },
   },
 })

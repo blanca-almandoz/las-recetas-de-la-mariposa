@@ -1,12 +1,15 @@
 import Link from 'next/link'
 import Image from 'next/image'
+import clsx from 'clsx'
 import {
   cardWrapper,
+  cardCompact,
   cardContent,
   cardImage,
   cardInfo,
   cardTimer,
   cardTitle,
+  cardTitleCompact,
   cardDifficulty,
   cardDot,
 } from './styles.css'
@@ -24,10 +27,11 @@ const Card = ({
   image,
   difficulty = 'Medio',
   pathname,
-}: CardType) => {
+  compact = false,
+}: CardType & { compact?: boolean }) => {
   return (
     <Link href={{ pathname: pathname }}>
-      <div className={cardWrapper}>
+      <div className={clsx(cardWrapper, compact && cardCompact)}>
         <div className={favSlot}>
           <FavoriteButton id={id} title={title} />
         </div>
@@ -50,7 +54,9 @@ const Card = ({
           />
         </div>
         <div className={cardContent}>
-          <div className={cardTitle}>{title.toUpperCase()}</div>
+          <div className={clsx(cardTitle, compact && cardTitleCompact)}>
+            {title.toUpperCase()}
+          </div>
           <div className={cardInfo}>
             <div className={cardTimer}>
               {timeConvert(time)}

@@ -1,15 +1,15 @@
 'use client'
-import clsx from 'clsx'
 import { useFavorites } from './FavoritesProvider'
 import { Card } from '../card/Card'
 import { TopLevelWrapper } from '../topLevelWrapper/TopLevelWrapper'
 import { stylesTitle } from '../card/styles.css'
 import {
-  wrapperContent,
-  horizontalScroll,
-  horizontalItem,
-} from '../topLevelWrapper/styles.css'
-import { shelfHeader, clearButton, carousel, carouselItem } from './styles.css'
+  shelfHeader,
+  clearButton,
+  carousel,
+  carouselItem,
+  shelfGrid,
+} from './styles.css'
 
 export interface ShelfRecipe {
   id: string
@@ -27,7 +27,7 @@ const CAROUSEL_THRESHOLD = 4
 // Estantería del home: muestra una fila de recetas (favoritas o vistas
 // recientemente) leyendo los ids guardados en localStorage. No renderiza nada
 // hasta la hidratación ni cuando la lista está vacía, así que para un usuario
-// nuevo el home se ve igual que siempre.
+// nuevo el home se ve igual que siempre. Usa tarjetas compactas (más pequeñas).
 export function Shelf({
   kind,
   title,
@@ -70,13 +70,9 @@ export function Shelf({
           {clearLabel}
         </button>
       </div>
-      <div
-        className={
-          asCarousel ? carousel : clsx(wrapperContent, horizontalScroll)
-        }
-      >
+      <div className={asCarousel ? carousel : shelfGrid}>
         {items.map((r) => (
-          <div key={r.id} className={asCarousel ? carouselItem : horizontalItem}>
+          <div key={r.id} className={asCarousel ? carouselItem : undefined}>
             <Card
               id={r.id}
               title={r.title}
@@ -85,6 +81,7 @@ export function Shelf({
               category={r.category}
               difficulty={r.difficulty}
               pathname={`recipes/${r.category}/${r.id}`}
+              compact
             />
           </div>
         ))}
