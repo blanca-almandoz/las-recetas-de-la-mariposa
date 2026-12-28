@@ -9,16 +9,13 @@ import {
 } from 'react'
 
 const FAV_KEY = 'recetas:favorites'
-const RECENT_KEY = 'recetas:recent'
-const RECENT_MAX = 12
 
 interface FavoritesContextValue {
   hydrated: boolean
   favorites: string[]
-  recent: string[]
   isFavorite: (id: string) => boolean
   toggleFavorite: (id: string) => void
-  addRecent: (id: string) => void
+  clearFavorites: () => void
 }
 
 const FavoritesContext = createContext<FavoritesContextValue | null>(null)
@@ -48,12 +45,10 @@ function write(key: string, value: string[]) {
 export function FavoritesProvider({ children }: { children: React.ReactNode }) {
   const [hydrated, setHydrated] = useState(false)
   const [favorites, setFavorites] = useState<string[]>([])
-  const [recent, setRecent] = useState<string[]>([])
 
   // Cargar desde localStorage tras el montaje (evita desajustes de hidratación).
   useEffect(() => {
     setFavorites(read(FAV_KEY))
-    setRecent(read(RECENT_KEY))
     setHydrated(true)
   }, [])
 
@@ -61,7 +56,6 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const onStorage = (e: StorageEvent) => {
       if (e.key === FAV_KEY) setFavorites(read(FAV_KEY))
-      if (e.key === RECENT_KEY) setRecent(read(RECENT_KEY))
     }
     window.addEventListener('storage', onStorage)
     return () => window.removeEventListener('storage', onStorage)
@@ -77,12 +71,9 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
     })
   }, [])
 
-  const addRecent = useCallback((id: string) => {
-    setRecent((prev) => {
-      const next = [id, ...prev.filter((x) => x !== id)].slice(0, RECENT_MAX)
-      write(RECENT_KEY, next)
-      return next
-    })
+  const clearFavorites = useCallback(() => {
+    setFavorites([])
+    write(FAV_KEY, [])
   }, [])
 
   const isFavorite = useCallback(
@@ -91,8 +82,8 @@ export function FavoritesProvider({ children }: { children: React.ReactNode }) {
   )
 
   const value = useMemo(
-    () => ({ hydrated, favorites, recent, isFavorite, toggleFavorite, addRecent }),
-    [hydrated, favorites, recent, isFavorite, toggleFavorite, addRecent]
+    () => ({ hydrated, favorites, isFavorite, toggleFavorite, clearFavorites }),
+    [hydrated, favorites, isFavorite, toggleFavorite, clearFavorites]
   )
 
   return (

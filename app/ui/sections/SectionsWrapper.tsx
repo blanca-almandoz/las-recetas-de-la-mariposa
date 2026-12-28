@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { TopLevelWrapper } from '../topLevelWrapper/TopLevelWrapper'
 import { stylesTitle } from '../card/styles.css'
 import {
+  sectionsPanel,
   sectionsContainer,
   sectionItem,
   sectionIlustration,
@@ -15,16 +16,23 @@ import sections from '../../../public/data/sections.json'
 const SectionsWrapper = () => {
   return (
     <TopLevelWrapper>
-      <div className={stylesTitle}>Ir al supermercado</div>
-      <div className={sectionsContainer}>
-        {sections.map((item) => (
-          <Link href={item.path} key={item.path} className={sectionItem}>
-            <span className={sectionIlustration}>
-              <Image src={item.image} alt={item.title} width={60} height={60} />
-            </span>
-            <span className={sectionTitle}>{item.title}</span>
-          </Link>
-        ))}
+      <div className={sectionsPanel}>
+        <div className={stylesTitle}>Ir al supermercado</div>
+        <div className={sectionsContainer}>
+          {sections.map((item) => (
+            <Link href={item.path} key={item.path} className={sectionItem}>
+              <span className={sectionIlustration}>
+                <Image
+                  src={item.image}
+                  alt={item.title}
+                  width={60}
+                  height={60}
+                />
+              </span>
+              <span className={sectionTitle}>{item.title}</span>
+            </Link>
+          ))}
+        </div>
       </div>
     </TopLevelWrapper>
   )

@@ -8,6 +8,7 @@ import { TopLevelWrapper } from '../topLevelWrapper/TopLevelWrapper'
 import { DetailsPageAnimations } from '../animations/DetailsPageAnimations'
 import { Card } from './Card'
 import { stylesTitle } from './styles.css'
+import { slugify } from '@/lib/slug'
 import clsx from 'clsx'
 
 interface CardContainerType {
@@ -48,8 +49,8 @@ const CardContainer = ({
                 difficulty={recipe.difficulty}
                 pathname={
                   hasCategory
-                    ? `${recipe.category}/${recipe.id}`
-                    : `recipes/${recipe.category}/${recipe.id}`
+                    ? `${recipe.category}/${slugify(recipe.title)}`
+                    : `recipes/${recipe.category}/${slugify(recipe.title)}`
                 }
               />
             </DetailsPageAnimations>

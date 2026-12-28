@@ -1,19 +1,19 @@
 import { notFound } from 'next/navigation'
 import { DetailsPage } from '@/app/ui/details-page/DetailsPage'
-import { fetchRecipesById } from '../../../../lib/utils'
+import { fetchRecipesBySlug } from '../../../../lib/utils'
+import { slugify } from '@/lib/slug'
 import { TopLevelWrapper } from '@/app/ui/topLevelWrapper/TopLevelWrapper'
 import recipes from '../../../../public/data/recipes.json'
 import { buildRecipeJsonLd } from '@/lib/recipeJsonLd'
-import { RecordView } from '@/app/ui/favorites/RecordView'
 
-type RouteParams = { category: string; id: string }
+type RouteParams = { category: string; slug: string }
 
 export function generateStaticParams() {
-  return recipes.map((r) => ({ category: r.category, id: r.id }))
+  return recipes.map((r) => ({ category: r.category, slug: slugify(r.title) }))
 }
 
 export function generateMetadata({ params }: { params: RouteParams }) {
-  const recipe = fetchRecipesById(recipes, params.id)[0]
+  const recipe = fetchRecipesBySlug(recipes, params.slug)[0]
   if (!recipe) return {}
 
   const description = `Receta de ${recipe.title}${
@@ -33,7 +33,7 @@ export function generateMetadata({ params }: { params: RouteParams }) {
 }
 
 export default async function Page({ params }: { params: RouteParams }) {
-  const recipe = fetchRecipesById(recipes, params.id)
+  const recipe = fetchRecipesBySlug(recipes, params.slug)
 
   if (!recipe.length) notFound()
 
@@ -45,7 +45,6 @@ export default async function Page({ params }: { params: RouteParams }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <RecordView id={recipe[0].id} />
       {/* key: al cambiar de receta se reinician los comensales */}
       <DetailsPage key={recipe[0].id} recipe={recipe} />
     </TopLevelWrapper>

@@ -28,6 +28,17 @@ export const cardWrapper = style({
   },
 })
 
+// Variante compacta de la tarjeta (estanterías de favoritos / vistos
+// recientemente). Solo reduce la altura; el resto lo hereda de cardWrapper.
+export const cardCompact = style({
+  height: 210,
+  '@media': {
+    'screen and (max-width: 639px)': {
+      height: 160,
+    },
+  },
+})
+
 export const cardImage = style({
   position: 'absolute',
   inset: 0,
@@ -60,6 +71,16 @@ export const cardTitle = style({
   '@media': {
     'screen and (max-width: 639px)': {
       fontSize: 16,
+    },
+  },
+})
+
+// Título más pequeño para la tarjeta compacta.
+export const cardTitleCompact = style({
+  fontSize: 15,
+  '@media': {
+    'screen and (max-width: 639px)': {
+      fontSize: 13,
     },
   },
 })

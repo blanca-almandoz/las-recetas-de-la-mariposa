@@ -1,9 +1,26 @@
 import { vars } from '@/theme.css'
 import { style } from '@vanilla-extract/css'
 
+// Panel con fondo propio para diferenciar "Ir al supermercado" del resto del
+// home (que es todo blanco). Las cards y los dibujos se mantienen; aquí solo
+// cambia el fondo que los envuelve.
+export const sectionsPanel = style({
+  backgroundColor: vars.color.primary.light,
+  border: '1px solid rgba(111, 143, 114, .2)',
+  borderRadius: 24,
+  padding: '24px 26px 20px',
+  boxShadow: '0 10px 30px -22px rgba(41, 45, 68, .35)',
+  '@media': {
+    'screen and (max-width: 639px)': {
+      borderRadius: 20,
+      padding: '20px 16px 16px',
+    },
+  },
+})
+
 export const sectionsContainer = style({
   display: 'flex',
-  gap: 14,
+  gap: 16,
   paddingTop: 4,
   paddingBottom: 8,
   '@media': {
@@ -16,13 +33,14 @@ export const sectionsContainer = style({
 })
 
 export const sectionItem = style({
-  flex: '0 0 auto',
-  width: 96,
+  // Crecen por igual para repartirse todo el ancho del panel.
+  flex: '1 1 0',
+  minWidth: 0,
   display: 'flex',
   flexDirection: 'column',
   alignItems: 'center',
-  gap: 6,
-  padding: '12px 8px 10px',
+  gap: 8,
+  padding: '16px 10px 14px',
   backgroundColor: vars.color.white,
   border: `1px solid ${vars.color.utility[200]}`,
   borderRadius: 16,
@@ -34,6 +52,13 @@ export const sectionItem = style({
     '&:hover': {
       transform: 'translateY(-3px)',
       boxShadow: '0 16px 30px -18px rgba(41, 45, 68, .5)',
+    },
+  },
+  '@media': {
+    // En móvil no estiramos: ancho fijo y scroll horizontal.
+    'screen and (max-width: 887px)': {
+      flex: '0 0 auto',
+      width: 104,
     },
   },
 })
