@@ -1,13 +1,33 @@
 import { vars } from '@/theme.css'
 import { style } from '@vanilla-extract/css'
 
+// Panel con fondo propio para diferenciar "Ir al supermercado" del resto del
+// home (que es todo blanco). Las cards y los dibujos se mantienen; aquí solo
+// cambia el fondo que los envuelve.
+export const sectionsPanel = style({
+  background:
+    'linear-gradient(135deg, #cfe0d3 0%, #e4eee6 45%, #f3f8f4 100%)',
+  border: '1px solid rgba(111, 143, 114, .18)',
+  borderRadius: 24,
+  padding: '24px 26px 20px',
+  boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, .6)',
+  '@media': {
+    'screen and (max-width: 639px)': {
+      borderRadius: 20,
+      padding: '20px 16px 16px',
+    },
+  },
+})
+
 export const sectionsContainer = style({
   display: 'flex',
+  justifyContent: 'space-between',
   gap: 14,
   paddingTop: 4,
   paddingBottom: 8,
   '@media': {
     'screen and (max-width: 887px)': {
+      justifyContent: 'flex-start',
       overflowX: 'auto',
       WebkitOverflowScrolling: 'touch',
       gap: 12,
