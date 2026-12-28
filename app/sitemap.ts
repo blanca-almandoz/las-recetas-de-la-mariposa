@@ -3,6 +3,7 @@ import recipes from '../public/data/recipes.json'
 import sections from '../public/data/sections.json'
 import { CATEGORIES } from '@/lib/categories'
 import { SITE_URL } from '@/lib/site'
+import { slugify } from '@/lib/slug'
 
 // Convierte "dd/mm/yyyy" en Date; si no es válida, devuelve undefined.
 function parseDate(d?: string): Date | undefined {
@@ -26,7 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }))
 
   const recipeUrls = recipes.map((r) => ({
-    url: `${SITE_URL}/recipes/${r.category}/${r.id}`,
+    url: `${SITE_URL}/recipes/${r.category}/${slugify(r.title)}`,
     lastModified: parseDate(r.date),
   }))
 

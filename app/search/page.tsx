@@ -5,6 +5,7 @@ import { TopLevelWrapper } from '../ui/topLevelWrapper/TopLevelWrapper'
 import { wrapperContent, mobileSidePadding } from '../ui/topLevelWrapper/styles.css'
 import { stylesTitle } from '../ui/card/styles.css'
 import { Recipe } from '@/lib/types'
+import { slugify } from '@/lib/slug'
 
 export const metadata = {
   title: 'Buscar',
@@ -47,7 +48,7 @@ export default function Page({
             image={recipe.image}
             category={recipe.category}
             difficulty={recipe.difficulty}
-            pathname={`recipes/${recipe.category}/${recipe.id}`}
+            pathname={`recipes/${recipe.category}/${slugify(recipe.title)}`}
           />
         ))}
       </div>

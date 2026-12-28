@@ -10,6 +10,7 @@ import {
   carouselItem,
   shelfGrid,
 } from './styles.css'
+import { slugify } from '@/lib/slug'
 
 export interface ShelfRecipe {
   id: string
@@ -80,7 +81,7 @@ export function Shelf({
               image={r.image}
               category={r.category}
               difficulty={r.difficulty}
-              pathname={`recipes/${r.category}/${r.id}`}
+              pathname={`recipes/${r.category}/${slugify(r.title)}`}
               compact
             />
           </div>
