@@ -8,10 +8,13 @@ import {
   contentMobile,
   mobileImage,
   mobileText,
+  introHeading,
+  introOutro,
 } from './styles.css'
 
 const introText = () => (
   <>
+    <span className={introHeading}>Nuestra historia</span>
     En nuestra casa siempre hemos disfrutado de la buena comida y muchos amigos
     han compartido con nosotros grandes momentos alrededor de la mesa.
     <br />
@@ -28,7 +31,7 @@ const introText = () => (
     vez que nos sentamos a comer.
     <br />
     <br />
-    ¡A disfrutar!
+    <span className={introOutro}>¡A disfrutar!</span>
   </>
 )
 
