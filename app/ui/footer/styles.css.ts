@@ -2,8 +2,10 @@ import { vars } from '@/theme.css'
 import { style } from '@vanilla-extract/css'
 
 export const footerWrapper = style({
-  backgroundColor: vars.color.primary.light,
+  backgroundColor: vars.color.white,
   color: vars.color.body,
+  // Barra verde arriba: el acento de marca sobre fondo blanco.
+  borderTop: `5px solid ${vars.color.primary.dark}`,
   padding: '56px 64px',
   boxSizing: 'border-box',
   '@media': {
@@ -64,6 +66,7 @@ export const brandText = style({
   margin: 0,
   fontSize: 16,
   lineHeight: 1.75,
+  color: vars.color.utility[500],
 })
 
 export const navRow = style({
@@ -87,25 +90,28 @@ export const navTitle = style({
   fontWeight: 700,
   letterSpacing: 1,
   textTransform: 'uppercase',
+  color: vars.color.primary.dark,
 })
 
 export const navLink = style({
   fontSize: 16,
   color: 'inherit',
   textDecoration: 'none',
+  transition: 'color .15s',
   selectors: {
     '&:hover': {
-      opacity: 0.8,
+      color: vars.color.primary.dark,
     },
   },
 })
 
 export const bottomRow = style({
-  borderTop: '1px solid rgba(41, 45, 68, .25)',
+  borderTop: `1px solid ${vars.color.utility[200]}`,
   paddingTop: 20,
   display: 'flex',
   justifyContent: 'space-between',
   flexWrap: 'wrap',
   gap: 16,
   fontSize: 14,
+  color: vars.color.utility[400],
 })
