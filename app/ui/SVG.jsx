@@ -220,16 +220,57 @@ const CloseIcon = () => (
   </svg>
 )
 
+/* ---- Iconos outline (línea de metadatos en el detalle) ---- */
+const metaGreen = vars.color.primary.dark
+
+const TimerLine = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="12" cy="12" r="8.25" stroke={metaGreen} strokeWidth="1.8" />
+    <path d="M12 7.5V12L15 14" stroke={metaGreen} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+)
+
+const PortionsLine = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={metaGreen} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" xmlns="http://www.w3.org/2000/svg">
+    <path d="M7 3.5V8" />
+    <path d="M9.5 3.5V8" />
+    <path d="M7 8H9.5" />
+    <path d="M8.25 8V20.5" />
+    <path d="M15.5 3.5C14.2 6 14.2 9 15.5 11.5" />
+    <path d="M15.5 3.5V20.5" />
+  </svg>
+)
+
+const DifficultyBars = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={metaGreen} strokeWidth="1.8" strokeLinejoin="round" xmlns="http://www.w3.org/2000/svg">
+    <rect x="4" y="13" width="4" height="6" rx="1" />
+    <rect x="10" y="9" width="4" height="10" rx="1" />
+    <rect x="16" y="5" width="4" height="14" rx="1" />
+  </svg>
+)
+
+const CookHatLine = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={metaGreen} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" xmlns="http://www.w3.org/2000/svg">
+    <path d="M7 12V18H17.5V12" />
+    <path d="M7 15.5H17.5" />
+    <path d="M7.5 12C5.9 12 4.5 10.8 4.5 9.2C4.5 7.7 5.6 6.5 7.1 6.3C7.3 4.8 8.7 3.5 10.3 3.5C11.2 3.5 12 3.9 12.5 4.5C13 3.9 13.8 3.5 14.7 3.5C16.3 3.5 17.7 4.8 17.9 6.3C19.4 6.5 20.5 7.7 20.5 9.2C20.5 10.8 19.1 12 17.5 12" />
+  </svg>
+)
+
 export {
   ArrowBack,
   Basket,
   ChevronArrowBack,
   CloseIcon,
   CookHat,
+  CookHatLine,
   Difficulty,
+  DifficultyBars,
   MobileMenu,
   Portions,
+  PortionsLine,
   SearchIcon,
   Steps,
   TimerFilled,
+  TimerLine,
 }

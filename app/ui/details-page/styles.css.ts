@@ -219,47 +219,40 @@ export const listedSteps = style({
   },
 })
 
-/* ---- Caja de información ---- */
-export const infoContent = style({
+/* ---- Línea de metadatos (tiempo · raciones · dificultad · autor) ---- */
+export const infoRow = style({
   display: 'flex',
   alignItems: 'center',
-  gap: 12,
-  '@media': {
-    'screen and (max-width: 768px)': {
-      padding: '8px 0',
-      gap: 0,
-      flexDirection: 'column',
-      alignItems: 'center',
-    },
-  },
-})
-
-export const infoWrapper = style({
-  display: 'flex',
-  flexDirection: 'column',
+  flexWrap: 'wrap',
   gap: 14,
-  backgroundColor: vars.color.primary.light,
-  borderRadius: 16,
-  width: 330,
-  padding: '22px 24px',
+  marginTop: 12,
+  marginBottom: 4,
   '@media': {
-    'screen and (max-width: 768px)': {
-      width: '100%',
-      display: 'grid',
-      gridTemplateColumns: 'repeat(4, 1fr)',
-      padding: '12px 8px',
-      gap: 0,
-      alignItems: 'center',
+    'screen and (max-width: 887px)': {
+      gap: 12,
     },
   },
 })
 
-export const infoText = style({
-  fontWeight: 600,
+export const infoItem = style({
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: 8,
+  fontSize: 15,
+  fontWeight: 500,
+  color: vars.color.body,
+  whiteSpace: 'nowrap',
   '@media': {
     'screen and (max-width: 887px)': {
       fontSize: 14,
-      textAlign: 'center',
+      gap: 7,
     },
   },
+})
+
+export const infoDivider = style({
+  flex: '0 0 auto',
+  width: 1,
+  height: 18,
+  backgroundColor: vars.color.utility[300],
 })
