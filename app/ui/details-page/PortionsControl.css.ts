@@ -4,21 +4,23 @@ import { style } from '@vanilla-extract/css'
 export const portionsControl = style({
   display: 'flex',
   alignItems: 'center',
-  flexWrap: 'wrap',
   gap: 12,
   alignSelf: 'flex-start',
+  padding: '7px 8px 7px 16px',
+  borderRadius: 999,
+  // Verde suave: el mismo aire que el verde de marca pero menos saturado.
+  backgroundColor: '#E7EEE8',
 })
 
 export const portionsLabel = style({
-  fontSize: 13,
+  fontSize: 14,
   fontWeight: 600,
-  letterSpacing: '.02em',
-  color: vars.color.primary.dark,
+  color: vars.color.body,
 })
 
 export const optionGroup = style({
   display: 'flex',
-  gap: 8,
+  gap: 6,
 })
 
 export const optionButton = style({
@@ -35,11 +37,11 @@ export const optionButton = style({
   selectors: {
     '&:hover': {
       backgroundColor: vars.color.primary.dark,
-      color: vars.color.primary.light,
+      color: vars.color.white,
     },
     '&[aria-checked="true"]': {
       backgroundColor: vars.color.primary.dark,
-      color: vars.color.primary.light,
+      color: vars.color.white,
     },
     '&:focus-visible': {
       outline: `2px solid ${vars.color.primary.dark}`,
