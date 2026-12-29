@@ -265,7 +265,8 @@ const DifficultyBars = ({ level }) => {
             height={bar.h}
             rx="1"
             fill={filled ? metaGreen : 'none'}
-            stroke={filled ? metaGreen : vars.color.primary.light}
+            stroke={filled ? vars.color.primary.darker : vars.color.primary.light}
+            strokeWidth="1.6"
           />
         )
       })}

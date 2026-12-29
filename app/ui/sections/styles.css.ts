@@ -5,7 +5,7 @@ import { style } from '@vanilla-extract/css'
 // home (que es todo blanco). Las cards y los dibujos se mantienen; aquí solo
 // cambia el fondo que los envuelve.
 export const sectionsPanel = style({
-  backgroundColor: vars.color.primary.light,
+  backgroundColor: vars.color.primary.soft,
   borderRadius: 16,
   padding: '24px 26px 20px',
   boxShadow: '0 10px 30px -22px rgba(41, 45, 68, .35)',
