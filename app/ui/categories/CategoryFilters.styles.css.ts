@@ -11,9 +11,7 @@ export const filterBar = style({
   gap: 10,
   marginBottom: 14,
   '@media': {
-    // En móvil los chips se alinean a la izquierda, no centrados.
     'screen and (max-width: 639px)': {
-      justifyContent: 'flex-start',
       gap: 8,
       marginBottom: 10,
     },

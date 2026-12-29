@@ -17,26 +17,16 @@ import {
 const DIFFICULTIES = ['Fácil', 'Medio', 'Difícil'] as const
 const MAX_QUICK_MINUTES = 30
 
-// No hay un campo "horno" en los datos, así que se detecta por el texto de los
-// pasos (y el título): horno, hornear, horneado… (evita "hornillo").
-const OVEN_REGEX = /horn[oea]/
-const isOvenRecipe = (recipe: Recipe) => {
-  const text = `${Object.values(recipe.steps).flat().join(' ')} ${recipe.title}`
-  return OVEN_REGEX.test(text.toLowerCase())
-}
-
 export const CategoryFilters = ({ recipes }: { recipes: Recipe[] }) => {
-  // Varias dificultades combinables; los toggles de tiempo y horno son independientes.
+  // Varias dificultades combinables; el toggle de tiempo es independiente.
   const [difficulties, setDifficulties] = useState<string[]>([])
   const [quickOnly, setQuickOnly] = useState(false)
-  const [ovenOnly, setOvenOnly] = useState(false)
 
-  const hasActiveFilters = difficulties.length > 0 || quickOnly || ovenOnly
+  const hasActiveFilters = difficulties.length > 0 || quickOnly
 
   const resetFilters = () => {
     setDifficulties([])
     setQuickOnly(false)
-    setOvenOnly(false)
   }
 
   const toggleDifficulty = (value: string) =>
@@ -55,12 +45,9 @@ export const CategoryFilters = ({ recipes }: { recipes: Recipe[] }) => {
         if (quickOnly && parseInt(recipe.time, 10) >= MAX_QUICK_MINUTES) {
           return false
         }
-        if (ovenOnly && !isOvenRecipe(recipe)) {
-          return false
-        }
         return true
       }),
-    [recipes, difficulties, quickOnly, ovenOnly]
+    [recipes, difficulties, quickOnly]
   )
 
   return (
@@ -87,14 +74,6 @@ export const CategoryFilters = ({ recipes }: { recipes: Recipe[] }) => {
           onClick={() => setQuickOnly((value) => !value)}
         >
           Menos de 30 min
-        </button>
-        <button
-          type="button"
-          aria-pressed={ovenOnly}
-          className={clsx(chip, ovenOnly && chipActive)}
-          onClick={() => setOvenOnly((value) => !value)}
-        >
-          Horno
         </button>
         {hasActiveFilters && (
           <button type="button" className={resetButton} onClick={resetFilters}>
