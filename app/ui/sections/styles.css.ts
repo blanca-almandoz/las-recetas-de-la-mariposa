@@ -6,7 +6,6 @@ import { style } from '@vanilla-extract/css'
 // cambia el fondo que los envuelve.
 export const sectionsPanel = style({
   backgroundColor: vars.color.primary.light,
-  border: '1px solid rgba(111, 143, 114, .2)',
   borderRadius: 24,
   padding: '24px 26px 20px',
   boxShadow: '0 10px 30px -22px rgba(41, 45, 68, .35)',
