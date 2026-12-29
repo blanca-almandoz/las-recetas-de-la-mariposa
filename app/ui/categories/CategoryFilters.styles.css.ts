@@ -9,9 +9,26 @@ export const filterBar = style({
   alignItems: 'center',
   justifyContent: 'center',
   gap: 10,
+  marginBottom: 14,
   '@media': {
     'screen and (max-width: 639px)': {
       gap: 8,
+      marginBottom: 10,
+    },
+  },
+})
+
+// Contador de resultados, alineado igual que el mensaje de vacío (footerContent).
+export const countLine = style({
+  maxWidth: 1290,
+  margin: '0 auto',
+  color: vars.color.utility[500],
+  fontSize: 14,
+  fontWeight: 500,
+  '@media': {
+    'screen and (max-width: 639px)': {
+      paddingLeft: 16,
+      paddingRight: 16,
     },
   },
 })

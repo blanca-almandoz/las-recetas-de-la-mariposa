@@ -9,16 +9,26 @@ import {
   chip,
   chipActive,
   resultsSlot,
+  countLine,
   emptyState,
 } from './CategoryFilters.styles.css'
 
 const DIFFICULTIES = ['Fácil', 'Medio', 'Difícil'] as const
 const MAX_QUICK_MINUTES = 30
 
+// No hay un campo "horno" en los datos, así que se detecta por el texto de los
+// pasos (y el título): horno, hornear, horneado… (evita "hornillo").
+const OVEN_REGEX = /horn[oea]/
+const isOvenRecipe = (recipe: Recipe) => {
+  const text = `${Object.values(recipe.steps).flat().join(' ')} ${recipe.title}`
+  return OVEN_REGEX.test(text.toLowerCase())
+}
+
 export const CategoryFilters = ({ recipes }: { recipes: Recipe[] }) => {
-  // Varias dificultades combinables; el toggle de tiempo es independiente.
+  // Varias dificultades combinables; los toggles de tiempo y horno son independientes.
   const [difficulties, setDifficulties] = useState<string[]>([])
   const [quickOnly, setQuickOnly] = useState(false)
+  const [ovenOnly, setOvenOnly] = useState(false)
 
   const toggleDifficulty = (value: string) =>
     setDifficulties((prev) =>
@@ -36,9 +46,12 @@ export const CategoryFilters = ({ recipes }: { recipes: Recipe[] }) => {
         if (quickOnly && parseInt(recipe.time, 10) >= MAX_QUICK_MINUTES) {
           return false
         }
+        if (ovenOnly && !isOvenRecipe(recipe)) {
+          return false
+        }
         return true
       }),
-    [recipes, difficulties, quickOnly]
+    [recipes, difficulties, quickOnly, ovenOnly]
   )
 
   return (
@@ -66,7 +79,19 @@ export const CategoryFilters = ({ recipes }: { recipes: Recipe[] }) => {
         >
           Menos de 30 min
         </button>
+        <button
+          type="button"
+          aria-pressed={ovenOnly}
+          className={clsx(chip, ovenOnly && chipActive)}
+          onClick={() => setOvenOnly((value) => !value)}
+        >
+          Horno
+        </button>
       </div>
+
+      <p className={countLine} aria-live="polite">
+        {filtered.length} {filtered.length === 1 ? 'receta' : 'recetas'}
+      </p>
 
       {filtered.length ? (
         <div className={resultsSlot}>
