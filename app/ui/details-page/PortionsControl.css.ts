@@ -4,27 +4,26 @@ import { style } from '@vanilla-extract/css'
 export const portionsControl = style({
   display: 'flex',
   alignItems: 'center',
+  flexWrap: 'wrap',
   gap: 12,
   alignSelf: 'flex-start',
-  padding: '6px 6px 6px 14px',
-  borderRadius: 999,
-  backgroundColor: vars.color.primary.light,
 })
 
 export const portionsLabel = style({
-  fontSize: 14,
+  fontSize: 13,
   fontWeight: 600,
-  color: vars.color.body,
+  letterSpacing: '.02em',
+  color: vars.color.primary.dark,
 })
 
 export const optionGroup = style({
   display: 'flex',
-  gap: 4,
+  gap: 8,
 })
 
 export const optionButton = style({
-  minWidth: 36,
-  height: 32,
+  minWidth: 38,
+  height: 34,
   padding: '0 10px',
   borderRadius: 999,
   border: `1px solid ${vars.color.primary.dark}`,
