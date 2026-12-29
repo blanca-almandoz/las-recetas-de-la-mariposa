@@ -197,7 +197,7 @@ export const stepNum = style({
   width: 26,
   height: 26,
   borderRadius: '50%',
-  background: vars.color.primary.light,
+  background: vars.color.primary.soft,
   color: vars.color.primary.dark,
   fontWeight: 700,
   fontSize: 14,
