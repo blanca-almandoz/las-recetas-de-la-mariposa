@@ -4,13 +4,11 @@ import { vars } from '@/theme.css'
 // Banda verde suave (propuesta A). Panel redondeado que ocupa el ancho del
 // contenido, igual que el resto de secciones.
 export const recSection = style({
-  marginTop: 36,
   backgroundColor: vars.color.primary.soft,
   borderRadius: 16,
   padding: '26px 28px',
   '@media': {
     'screen and (max-width: 639px)': {
-      marginTop: 28,
       padding: '22px 18px',
     },
   },

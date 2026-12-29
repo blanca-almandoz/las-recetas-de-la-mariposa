@@ -15,6 +15,22 @@ export const wrapperStyled = style({
   },
 })
 
+// Mismos márgenes horizontales que wrapperStyled (maxWidth 1400 + 50px), pero
+// sin el paddingTop. Para alinear al ancho de la página cualquier contenido que
+// no sea una card (filtros, títulos, contadores…).
+export const pageWidth = style({
+  maxWidth: 1400,
+  margin: '0 auto',
+  paddingRight: 50,
+  paddingLeft: 50,
+  '@media': {
+    'screen and (max-width: 639px)': {
+      paddingRight: 0,
+      paddingLeft: 0,
+    },
+  },
+})
+
 export const wrapperContent = style({
   display: 'grid',
   gridTemplateColumns: 'repeat(auto-fill, minmax(270px, 1fr))',

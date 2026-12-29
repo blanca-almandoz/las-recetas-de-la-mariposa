@@ -18,14 +18,9 @@ export const filterBar = style({
   },
 })
 
-// Contador de resultados: en desktop alineado como el mensaje de vacío
-// (footerContent, maxWidth 1290 centrado); en móvil a la izquierda con los chips.
+// Contador de resultados. Va dentro de pageWidth (ancho de la página), así que
+// queda alineado a la izquierda con el contenido como el resto.
 export const countLine = style({
-  display: 'flex',
-  alignItems: 'center',
-  gap: 12,
-  maxWidth: 1290,
-  margin: '0 auto',
   color: vars.color.utility[500],
   fontSize: 14,
   fontWeight: 500,
@@ -107,11 +102,8 @@ export const chipActive = style({
   },
 })
 
-// Alineado con el contenido interno del footer (footerContent: maxWidth 1290
-// centrado), para que el mensaje empiece donde empieza el texto del footer.
+// Va dentro de pageWidth, así que se alinea al ancho de la página como el resto.
 export const emptyState = style({
-  maxWidth: 1290,
-  margin: '0 auto',
   padding: '24px 0',
   color: vars.color.utility[500],
   fontSize: 15,

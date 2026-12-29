@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react'
 import clsx from 'clsx'
 import { Recipe } from '@/lib/types'
 import { CardContainer } from '../card/CardContainer'
+import { pageWidth } from '../topLevelWrapper/styles.css'
 import {
   filterBar,
   chip,
@@ -52,8 +53,9 @@ export const CategoryFilters = ({ recipes }: { recipes: Recipe[] }) => {
 
   return (
     <>
-      <div className={filterBar} role="group" aria-label="Filtros de recetas">
-        {DIFFICULTIES.map((value) => {
+      <div className={pageWidth}>
+        <div className={filterBar} role="group" aria-label="Filtros de recetas">
+          {DIFFICULTIES.map((value) => {
           const active = difficulties.includes(value)
           return (
             <button
@@ -75,23 +77,26 @@ export const CategoryFilters = ({ recipes }: { recipes: Recipe[] }) => {
         >
           Menos de 30 min
         </button>
-        {hasActiveFilters && (
-          <button type="button" className={resetButton} onClick={resetFilters}>
-            Limpiar filtros
-          </button>
-        )}
-      </div>
+          {hasActiveFilters && (
+            <button type="button" className={resetButton} onClick={resetFilters}>
+              Limpiar filtros
+            </button>
+          )}
+        </div>
 
-      <p className={countLine} aria-live="polite">
-        {filtered.length} {filtered.length === 1 ? 'receta' : 'recetas'}
-      </p>
+        <p className={countLine} aria-live="polite">
+          {filtered.length} {filtered.length === 1 ? 'receta' : 'recetas'}
+        </p>
+      </div>
 
       {filtered.length ? (
         <div className={resultsSlot}>
           <CardContainer recipes={filtered} hasCategory />
         </div>
       ) : (
-        <p className={emptyState}>No hay recetas con estos filtros.</p>
+        <div className={pageWidth}>
+          <p className={emptyState}>No hay recetas con estos filtros.</p>
+        </div>
       )}
     </>
   )
