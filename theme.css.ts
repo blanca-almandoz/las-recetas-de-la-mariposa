@@ -4,6 +4,7 @@ export const [themeClass, vars] = createTheme({
   color: {
     white: '#fff',
     primary: {
+      soft: '#E7EEE8',
       light: '#D0DCD2',
       dark: '#6F8F72',
     },

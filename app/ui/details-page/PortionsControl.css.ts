@@ -9,7 +9,7 @@ export const portionsControl = style({
   padding: '7px 8px 7px 16px',
   borderRadius: 999,
   // Verde suave: el mismo aire que el verde de marca pero menos saturado.
-  backgroundColor: '#E7EEE8',
+  backgroundColor: vars.color.primary.soft,
 })
 
 export const portionsLabel = style({
