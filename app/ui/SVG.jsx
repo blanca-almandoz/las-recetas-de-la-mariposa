@@ -241,8 +241,8 @@ const PortionsLine = () => (
   </svg>
 )
 
-// Barras que se rellenan según el nivel: Fácil 1, Medio 2, Difícil 3.
-// Las barras vacías quedan dibujadas en verde claro.
+// Barras rellenas según el nivel: Fácil 1, Medio 2, Difícil 3.
+// Activas en verde oscuro (el de los iconos), inactivas en verde claro. Sin bordes.
 const DIFFICULTY_LEVELS = { Fácil: 1, Medio: 2, Difícil: 3 }
 
 const DifficultyBars = ({ level }) => {
@@ -253,7 +253,7 @@ const DifficultyBars = ({ level }) => {
     { x: 16, y: 5, h: 14 },
   ]
   return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" strokeWidth="1.8" strokeLinejoin="round" xmlns="http://www.w3.org/2000/svg">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
       {bars.map((bar, i) => {
         const filled = i < count
         return (
@@ -264,9 +264,7 @@ const DifficultyBars = ({ level }) => {
             width="4"
             height={bar.h}
             rx="1"
-            fill={filled ? metaGreen : 'none'}
-            stroke={filled ? vars.color.primary.darker : vars.color.primary.light}
-            strokeWidth="1.6"
+            fill={filled ? metaGreen : vars.color.primary.light}
           />
         )
       })}
