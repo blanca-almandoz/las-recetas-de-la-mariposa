@@ -4,8 +4,8 @@ import { style } from '@vanilla-extract/css'
 export const footerWrapper = style({
   backgroundColor: vars.color.white,
   color: vars.color.body,
-  // Barra verde arriba: el acento de marca sobre fondo blanco.
-  borderTop: `5px solid ${vars.color.primary.dark}`,
+  // Mismo divider que separa el header del contenido: línea fina gris.
+  borderTop: `1px solid ${vars.color.utility[200]}`,
   padding: '56px 64px',
   boxSizing: 'border-box',
   '@media': {
