@@ -96,18 +96,16 @@ export const CategoryFilters = ({ recipes }: { recipes: Recipe[] }) => {
         >
           Horno
         </button>
-      </div>
-
-      <div className={countLine}>
-        <span aria-live="polite">
-          {filtered.length} {filtered.length === 1 ? 'receta' : 'recetas'}
-        </span>
         {hasActiveFilters && (
           <button type="button" className={resetButton} onClick={resetFilters}>
             Limpiar filtros
           </button>
         )}
       </div>
+
+      <p className={countLine} aria-live="polite">
+        {filtered.length} {filtered.length === 1 ? 'receta' : 'recetas'}
+      </p>
 
       {filtered.length ? (
         <div className={resultsSlot}>

@@ -11,14 +11,17 @@ export const filterBar = style({
   gap: 10,
   marginBottom: 14,
   '@media': {
+    // En móvil los chips se alinean a la izquierda, no centrados.
     'screen and (max-width: 639px)': {
+      justifyContent: 'flex-start',
       gap: 8,
       marginBottom: 10,
     },
   },
 })
 
-// Contador de resultados, alineado igual que el mensaje de vacío (footerContent).
+// Contador de resultados: en desktop alineado como el mensaje de vacío
+// (footerContent, maxWidth 1290 centrado); en móvil a la izquierda con los chips.
 export const countLine = style({
   display: 'flex',
   alignItems: 'center',
@@ -28,12 +31,6 @@ export const countLine = style({
   color: vars.color.utility[500],
   fontSize: 14,
   fontWeight: 500,
-  '@media': {
-    'screen and (max-width: 639px)': {
-      paddingLeft: 16,
-      paddingRight: 16,
-    },
-  },
 })
 
 // Acción discreta para resetear; solo se muestra cuando hay algún filtro activo.
@@ -122,7 +119,7 @@ export const emptyState = style({
   fontSize: 15,
   '@media': {
     'screen and (max-width: 639px)': {
-      padding: '16px 16px',
+      padding: '16px 0',
     },
   },
 })
