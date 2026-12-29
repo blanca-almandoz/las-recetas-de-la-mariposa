@@ -16,7 +16,7 @@ export const headerOuter = style({
 export const header = style({
   display: 'grid',
   gridTemplateColumns: 'repeat(12, 1fr)',
-  borderRadius: 24,
+  borderRadius: 16,
   overflow: 'hidden',
   minHeight: 460,
   backgroundColor: vars.color.white,
@@ -86,7 +86,7 @@ export const contentMobile = style({
   backgroundColor: vars.color.white,
   border: `1px solid ${vars.color.utility[200]}`,
   boxShadow: '0 16px 36px -26px rgba(41, 45, 68, .5)',
-  borderRadius: 20,
+  borderRadius: 14,
   padding: 24,
 })
 
