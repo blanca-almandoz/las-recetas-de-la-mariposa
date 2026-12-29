@@ -227,9 +227,20 @@ export const infoRow = style({
   gap: 14,
   marginTop: 12,
   marginBottom: 4,
+  // Ocultar la barra de scroll que aparece en móvil cuando la línea no cabe entera.
+  scrollbarWidth: 'none',
+  selectors: {
+    '&::-webkit-scrollbar': {
+      display: 'none',
+    },
+  },
   '@media': {
+    // En móvil nunca se parte en dos líneas: una sola fila, y si no cabe se puede
+    // desplazar en horizontal en lugar de saltar de línea.
     'screen and (max-width: 887px)': {
-      gap: 12,
+      flexWrap: 'nowrap',
+      overflowX: 'auto',
+      gap: 9,
     },
   },
 })
@@ -242,10 +253,11 @@ export const infoItem = style({
   fontWeight: 500,
   color: vars.color.body,
   whiteSpace: 'nowrap',
+  flex: '0 0 auto',
   '@media': {
     'screen and (max-width: 887px)': {
-      fontSize: 14,
-      gap: 7,
+      fontSize: 13.5,
+      gap: 6,
     },
   },
 })
