@@ -26,7 +26,14 @@ export default function Page({ params, searchParams }: PageProps) {
   const searchedRecipes = searchRecipes(query, result)
 
   return (
-    <div style={{ paddingTop: 24, padding: 8 }}>
+    <div
+      style={{
+        paddingTop: 24,
+        paddingBottom: 8,
+        paddingLeft: 8,
+        paddingRight: 8,
+      }}
+    >
       <CategoryFilters recipes={searchedRecipes} />
     </div>
   )
