@@ -64,28 +64,6 @@ export const recipeTitle = style({
   },
 })
 
-export const recipeContentContainer = style({
-  display: 'flex',
-  justifyContent: 'space-between',
-  gap: 8,
-  '@media': {
-    'screen and (max-width: 639px)': {
-      flexDirection: 'column-reverse',
-      marginBottom: 0,
-    },
-  },
-})
-
-export const recipeContentText = style({
-  flexBasis: '50%',
-  paddingRight: 8,
-  '@media': {
-    'screen and (max-width: 639px)': {
-      paddingRight: 0,
-    },
-  },
-})
-
 export const recipeContentImage = style({
   height: 349,
   '@media': {
@@ -205,20 +183,6 @@ export const stepNum = style({
   alignItems: 'center',
   justifyContent: 'center',
   marginTop: 1,
-})
-
-export const listedSteps = style({
-  display: 'flex',
-  flexDirection: 'column',
-  justifyContent: 'center',
-  gap: 8,
-  marginRight: 16,
-  '@media': {
-    'screen and (max-width: 887px)': {
-      marginLeft: 8,
-      marginRight: 8,
-    },
-  },
 })
 
 /* ---- Línea de metadatos (tiempo · raciones · dificultad · autor) ---- */

@@ -1,7 +1,7 @@
 import recipes from '../../../public/data/recipes.json'
 import { fetchRecipesByCategory } from '../../../lib/utils'
 import { searchRecipes } from '../../../lib/search'
-import { CardContainer } from '@/app/ui/card/CardContainer'
+import { CategoryFilters } from '@/app/ui/categories/CategoryFilters'
 import { CATEGORIES, CATEGORY_LABELS } from '@/lib/categories'
 
 interface PageProps {
@@ -26,8 +26,15 @@ export default function Page({ params, searchParams }: PageProps) {
   const searchedRecipes = searchRecipes(query, result)
 
   return (
-    <div style={{ paddingTop: 24, padding: 8 }}>
-      <CardContainer recipes={searchedRecipes} hasCategory />
+    <div
+      style={{
+        paddingTop: 24,
+        paddingBottom: 8,
+        paddingLeft: 8,
+        paddingRight: 8,
+      }}
+    >
+      <CategoryFilters recipes={searchedRecipes} />
     </div>
   )
 }

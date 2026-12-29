@@ -7,7 +7,6 @@ export const [themeClass, vars] = createTheme({
       soft: '#E7EEE8',
       light: '#D0DCD2',
       dark: '#6F8F72',
-      darker: '#577059',
     },
     body: '#292D44',
     utility: {

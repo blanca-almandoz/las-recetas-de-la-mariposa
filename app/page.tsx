@@ -1,6 +1,7 @@
 import recipes from '../public/data/recipes.json'
 import { searchRecipes } from '@/lib/search'
 import { CategoriesWrapper } from './ui/categories/CategoriesWrapper'
+import { Recommendations } from './ui/recommendations/Recommendations'
 import { SectionsWrapper } from './ui/sections/SectionsWrapper'
 import { CardContainer } from './ui/card/CardContainer'
 import { IntroContainer } from './(overview)/IntroContainer'
@@ -38,6 +39,7 @@ export default function Home() {
   return (
     <div className={mobileSidePadding}>
       <CategoriesWrapper />
+      <Recommendations />
       <Shelf title="Tus favoritos" recipes={cardsIndex} />
       <CardContainer recipes={recent} hasTitle hasHorizontalScroll />
       <SectionsWrapper />

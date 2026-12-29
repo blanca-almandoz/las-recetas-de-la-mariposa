@@ -13,16 +13,18 @@ import clsx from 'clsx'
 
 interface CardContainerType {
   recipes: Recipe[]
-  hasCategory?: boolean
   hasTitle?: boolean
   hasHorizontalScroll?: boolean
+  // Oculta la insignia de estrella en las tarjetas (p. ej. en la colección
+  // "Recetas estrella", donde todas lo son y la estrella sobra).
+  hideFeaturedBadge?: boolean
 }
 
 const CardContainer = ({
   recipes,
-  hasCategory = false,
   hasHorizontalScroll = false,
   hasTitle = false,
+  hideFeaturedBadge = false,
 }: CardContainerType) => {
   return (
     <TopLevelWrapper>
@@ -47,11 +49,8 @@ const CardContainer = ({
                 image={recipe.image}
                 category={recipe.category}
                 difficulty={recipe.difficulty}
-                pathname={
-                  hasCategory
-                    ? `${recipe.category}/${slugify(recipe.title)}`
-                    : `recipes/${recipe.category}/${slugify(recipe.title)}`
-                }
+                pathname={`/recipes/${recipe.category}/${slugify(recipe.title)}`}
+                hideFeaturedBadge={hideFeaturedBadge}
               />
             </DetailsPageAnimations>
           </div>

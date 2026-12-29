@@ -19,6 +19,8 @@ import { CardType } from '@/lib/types'
 import { BLUR_DATA_URL } from '@/lib/image'
 import { FavoriteButton } from '../favorites/FavoriteButton'
 import { favSlot } from '../favorites/styles.css'
+import { FeaturedBadge } from '../featured/FeaturedBadge'
+import { isFeatured } from '@/lib/featured'
 
 const Card = ({
   id,
@@ -28,10 +30,12 @@ const Card = ({
   difficulty = 'Medio',
   pathname,
   compact = false,
-}: CardType & { compact?: boolean }) => {
+  hideFeaturedBadge = false,
+}: CardType & { compact?: boolean; hideFeaturedBadge?: boolean }) => {
   return (
     <Link href={{ pathname: pathname }}>
       <div className={clsx(cardWrapper, compact && cardCompact)}>
+        {isFeatured(id) && !hideFeaturedBadge && <FeaturedBadge />}
         <div className={favSlot}>
           <FavoriteButton id={id} title={title} />
         </div>

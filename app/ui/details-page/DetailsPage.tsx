@@ -24,6 +24,8 @@ import { PortionsControl } from './PortionsControl'
 import { BackButton } from './BackButton'
 import { FavoriteButton } from '../favorites/FavoriteButton'
 import { favSlot } from '../favorites/styles.css'
+import { FeaturedBadge } from '../featured/FeaturedBadge'
+import { isFeatured } from '@/lib/featured'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { DetailsPageAnimations } from '../animations/DetailsPageAnimations'
 import { BLUR_DATA_URL } from '@/lib/image'
@@ -104,6 +106,7 @@ const DetailsPage = ({ recipe }: DetailsPageType) => {
   const ImageComponent = () => (
     <div className={recipeWrapperImage}>
       <div className={recipeContentImage} style={{ position: 'relative' }}>
+        {isFeatured(id) && <FeaturedBadge />}
         <Image
           src={image || '/images/default.svg'}
           width={0}
