@@ -93,6 +93,13 @@ export const chip = style({
       outlineOffset: 2,
     },
   },
+  '@media': {
+    'screen and (max-width: 639px)': {
+      height: 30,
+      padding: '0 11px',
+      fontSize: 13,
+    },
+  },
 })
 
 export const chipActive = style({
