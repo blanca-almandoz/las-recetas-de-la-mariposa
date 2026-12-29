@@ -18,7 +18,13 @@ import {
 const DIFFICULTIES = ['Fácil', 'Medio', 'Difícil'] as const
 const MAX_QUICK_MINUTES = 30
 
-export const CategoryFilters = ({ recipes }: { recipes: Recipe[] }) => {
+export const CategoryFilters = ({
+  recipes,
+  hideFeaturedBadge = false,
+}: {
+  recipes: Recipe[]
+  hideFeaturedBadge?: boolean
+}) => {
   // Varias dificultades combinables; el toggle de tiempo es independiente.
   const [difficulties, setDifficulties] = useState<string[]>([])
   const [quickOnly, setQuickOnly] = useState(false)
@@ -91,7 +97,10 @@ export const CategoryFilters = ({ recipes }: { recipes: Recipe[] }) => {
 
       {filtered.length ? (
         <div className={resultsSlot}>
-          <CardContainer recipes={filtered} hasCategory />
+          <CardContainer
+            recipes={filtered}
+            hideFeaturedBadge={hideFeaturedBadge}
+          />
         </div>
       ) : (
         <div className={pageWidth}>

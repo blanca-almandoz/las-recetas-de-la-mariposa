@@ -2,13 +2,9 @@ import { notFound } from 'next/navigation'
 import recipesData from '../../../public/data/recipes.json'
 import { Recipe } from '@/lib/types'
 import { COLLECTIONS, getCollection } from '@/lib/collections'
-import { CardContainer } from '@/app/ui/card/CardContainer'
+import { CategoryFilters } from '@/app/ui/categories/CategoryFilters'
 import { stylesTitle } from '@/app/ui/card/styles.css'
 import { pageWidth } from '@/app/ui/topLevelWrapper/styles.css'
-import {
-  collectionCards,
-  collectionEmpty,
-} from '@/app/ui/recommendations/styles.css'
 
 const recipes = recipesData as unknown as Recipe[]
 
@@ -34,15 +30,12 @@ export default function Page({ params }: { params: RouteParams }) {
       <div className={pageWidth}>
         <h1 className={stylesTitle}>{collection.label}</h1>
       </div>
-      {result.length ? (
-        <div className={collectionCards}>
-          <CardContainer recipes={result} />
-        </div>
-      ) : (
-        <div className={pageWidth}>
-          <p className={collectionEmpty}>Aún no hay recetas en esta colección.</p>
-        </div>
-      )}
+      {/* En la colección "Recetas estrella" todas lo son, así que no repetimos
+          la insignia en cada tarjeta (sí sale al abrir la receta). */}
+      <CategoryFilters
+        recipes={result}
+        hideFeaturedBadge={collection.slug === 'recetas-estrella'}
+      />
     </div>
   )
 }

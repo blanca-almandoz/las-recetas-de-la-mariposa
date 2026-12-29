@@ -30,11 +30,12 @@ const Card = ({
   difficulty = 'Medio',
   pathname,
   compact = false,
-}: CardType & { compact?: boolean }) => {
+  hideFeaturedBadge = false,
+}: CardType & { compact?: boolean; hideFeaturedBadge?: boolean }) => {
   return (
     <Link href={{ pathname: pathname }}>
       <div className={clsx(cardWrapper, compact && cardCompact)}>
-        {isFeatured(id) && <FeaturedBadge />}
+        {isFeatured(id) && !hideFeaturedBadge && <FeaturedBadge />}
         <div className={favSlot}>
           <FavoriteButton id={id} title={title} />
         </div>

@@ -45,6 +45,7 @@ export const recChips = style({
 export const recChipLink = style({
   display: 'inline-flex',
   alignItems: 'center',
+  gap: 7,
   height: 38,
   padding: '0 16px',
   borderRadius: 999,
@@ -74,21 +75,4 @@ export const recChipLink = style({
       fontSize: 13,
     },
   },
-})
-
-// Recupera parte del paddingTop:64 del TopLevelWrapper (igual que en categorías)
-// para que no quede un hueco enorme entre el título de la colección y las cards.
-export const collectionCards = style({
-  marginTop: -44,
-  '@media': {
-    'screen and (max-width: 639px)': {
-      marginTop: -8,
-    },
-  },
-})
-
-export const collectionEmpty = style({
-  color: vars.color.utility[500],
-  fontSize: 15,
-  padding: '16px 0',
 })
