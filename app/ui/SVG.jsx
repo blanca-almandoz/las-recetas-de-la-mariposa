@@ -241,13 +241,37 @@ const PortionsLine = () => (
   </svg>
 )
 
-const DifficultyBars = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={metaGreen} strokeWidth="1.8" strokeLinejoin="round" xmlns="http://www.w3.org/2000/svg">
-    <rect x="4" y="13" width="4" height="6" rx="1" />
-    <rect x="10" y="9" width="4" height="10" rx="1" />
-    <rect x="16" y="5" width="4" height="14" rx="1" />
-  </svg>
-)
+// Barras que se rellenan según el nivel: Fácil 1, Medio 2, Difícil 3.
+// Las barras vacías quedan dibujadas en verde claro.
+const DIFFICULTY_LEVELS = { Fácil: 1, Medio: 2, Difícil: 3 }
+
+const DifficultyBars = ({ level }) => {
+  const count = DIFFICULTY_LEVELS[level] || 0
+  const bars = [
+    { x: 4, y: 13, h: 6 },
+    { x: 10, y: 9, h: 10 },
+    { x: 16, y: 5, h: 14 },
+  ]
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" strokeWidth="1.8" strokeLinejoin="round" xmlns="http://www.w3.org/2000/svg">
+      {bars.map((bar, i) => {
+        const filled = i < count
+        return (
+          <rect
+            key={i}
+            x={bar.x}
+            y={bar.y}
+            width="4"
+            height={bar.h}
+            rx="1"
+            fill={filled ? metaGreen : 'none'}
+            stroke={filled ? metaGreen : vars.color.primary.light}
+          />
+        )
+      })}
+    </svg>
+  )
+}
 
 const CookHatLine = () => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={metaGreen} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" xmlns="http://www.w3.org/2000/svg">

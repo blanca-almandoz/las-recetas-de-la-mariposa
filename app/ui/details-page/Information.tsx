@@ -20,7 +20,7 @@ export const Information = ({ recipe, servings }: InformationProps) => {
       icon: <PortionsLine />,
       label: `${servings ?? parsePortions(portions)}`,
     },
-    { key: 'difficulty', icon: <DifficultyBars />, label: difficulty },
+    { key: 'difficulty', icon: <DifficultyBars level={difficulty} />, label: difficulty },
     { key: 'hat', icon: <CookHatLine />, label: author },
   ].filter((item) => item.label)
 

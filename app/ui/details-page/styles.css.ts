@@ -25,6 +25,8 @@ export const recipeWrapperMobile = style({
     'screen and (max-width: 767px)': {
       // Con el padding de 64 px del wrapper global, esto deja ~8 px entre la barra y "Atrás".
       marginTop: -44,
+      // Separación más ajustada entre secciones (texto ↔ foto ↔ ingredientes) en móvil.
+      gap: 14,
     },
     // En móvil el wrapper global tiene 24 px de padding superior: 24 - 16 = 8 px.
     'screen and (max-width: 639px)': {
@@ -57,7 +59,7 @@ export const recipeTitle = style({
   lineHeight: 1.1,
   '@media': {
     'screen and (max-width: 887px)': {
-      fontSize: 24,
+      fontSize: 22,
     },
   },
 })
