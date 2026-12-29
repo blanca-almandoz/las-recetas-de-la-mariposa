@@ -10,6 +10,7 @@ import {
   chipActive,
   resultsSlot,
   countLine,
+  resetButton,
   emptyState,
 } from './CategoryFilters.styles.css'
 
@@ -29,6 +30,14 @@ export const CategoryFilters = ({ recipes }: { recipes: Recipe[] }) => {
   const [difficulties, setDifficulties] = useState<string[]>([])
   const [quickOnly, setQuickOnly] = useState(false)
   const [ovenOnly, setOvenOnly] = useState(false)
+
+  const hasActiveFilters = difficulties.length > 0 || quickOnly || ovenOnly
+
+  const resetFilters = () => {
+    setDifficulties([])
+    setQuickOnly(false)
+    setOvenOnly(false)
+  }
 
   const toggleDifficulty = (value: string) =>
     setDifficulties((prev) =>
@@ -89,9 +98,16 @@ export const CategoryFilters = ({ recipes }: { recipes: Recipe[] }) => {
         </button>
       </div>
 
-      <p className={countLine} aria-live="polite">
-        {filtered.length} {filtered.length === 1 ? 'receta' : 'recetas'}
-      </p>
+      <div className={countLine}>
+        <span aria-live="polite">
+          {filtered.length} {filtered.length === 1 ? 'receta' : 'recetas'}
+        </span>
+        {hasActiveFilters && (
+          <button type="button" className={resetButton} onClick={resetFilters}>
+            Limpiar filtros
+          </button>
+        )}
+      </div>
 
       {filtered.length ? (
         <div className={resultsSlot}>

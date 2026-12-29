@@ -20,6 +20,9 @@ export const filterBar = style({
 
 // Contador de resultados, alineado igual que el mensaje de vacío (footerContent).
 export const countLine = style({
+  display: 'flex',
+  alignItems: 'center',
+  gap: 12,
   maxWidth: 1290,
   margin: '0 auto',
   color: vars.color.utility[500],
@@ -29,6 +32,28 @@ export const countLine = style({
     'screen and (max-width: 639px)': {
       paddingLeft: 16,
       paddingRight: 16,
+    },
+  },
+})
+
+// Acción discreta para resetear; solo se muestra cuando hay algún filtro activo.
+export const resetButton = style({
+  border: 'none',
+  background: 'transparent',
+  color: vars.color.primary.dark,
+  fontSize: 13,
+  fontWeight: 600,
+  cursor: 'pointer',
+  padding: '4px 8px',
+  borderRadius: 8,
+  transition: 'background .15s, color .15s',
+  selectors: {
+    '&:hover': {
+      backgroundColor: vars.color.primary.soft,
+    },
+    '&:focus-visible': {
+      outline: `2px solid ${vars.color.primary.dark}`,
+      outlineOffset: 2,
     },
   },
 })
