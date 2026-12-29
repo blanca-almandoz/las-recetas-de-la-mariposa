@@ -2,7 +2,7 @@
   {
     "title": "Cerdo",
     "path": "pork",
-    "image": "/images/animals/pork.svg",
+    "image": "/images/animals/pork.webp",
     "introduction": "El cerdo es una carne muy versátil y presente en muchísimas recetas tradicionales. Según la pieza y la calidad, cambia mucho el resultado final del plato.",
     "sections": [
       {
@@ -46,7 +46,7 @@
   {
     "title": "Ternera",
     "path": "veal",
-    "image": "/images/animals/veal.svg",
+    "image": "/images/animals/veal.webp",
     "introduction": "Vaca pequeña. Carne más tierna y de sabor suave. Ideal para quienes buscan una textura delicada y menos intensa que la vaca madura.",
     "sections": [
       {
@@ -79,7 +79,7 @@
   {
     "title": "Vaca o toro",
     "path": "cow",
-    "image": "/images/animals/cow.svg",
+    "image": "/images/animals/cow.webp",
     "introduction": "Animal afable que le gusta mucho el pan. Su carne suele tener un sabor más intenso y profundo que la ternera, especialmente en ejemplares de mayor edad.",
     "sections": [
       {
@@ -91,7 +91,7 @@
   {
     "title": "Cordero",
     "path": "lamb",
-    "image": "/images/animals/lamb.svg",
+    "image": "/images/animals/lamb.webp",
     "introduction": "Muy recomendable elegir cordero lechal. Su carne es mucho más tierna y menos intensa que la de un cordero más grande.",
     "sections": [
       {
@@ -107,7 +107,7 @@
   {
     "title": "Pollo y pavo",
     "path": "chicken",
-    "image": "/images/animals/chicken.svg",
+    "image": "/images/animals/chicken.webp",
     "introduction": "Carne económica, versátil y muy fácil de cocinar. El pollo amarillo es un poco más caro pero suele compensar en sabor. El pavo es carne más magra y de sabor suave; es la opción clásica para Navidad o celebraciones especiales.",
     "sections": [
       {

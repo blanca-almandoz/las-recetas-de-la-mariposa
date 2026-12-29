@@ -64,11 +64,11 @@ export const sectionItem = style({
 })
 
 export const sectionIlustration = style({
-  width: 62,
-  height: 62,
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
+  // Caja fija: los 5 dibujos ocupan el mismo espacio (object-fit contain),
+  // sin importar su tamaño original, así se ven todos parejos.
+  position: 'relative',
+  width: 112,
+  height: 72,
 })
 
 export const sectionTitle = style({
