@@ -3,7 +3,7 @@ import { timeConvert } from '@/lib/utils'
 import { DetailsPageType } from '@/lib/types'
 import { parsePortions } from '@/lib/scaleIngredient'
 import { infoRow, infoItem, infoDivider } from './styles.css'
-import { TimerLine, PortionsLine, DifficultyBars, CookHatLine } from '../SVG'
+import { TimerSolid, PortionsSolid, DifficultyBars, CookHatSolid } from '../SVG'
 
 type InformationProps = DetailsPageType & {
   /** Comensales elegidos por el usuario; si no se pasa, se muestran los de la receta. */
@@ -14,14 +14,14 @@ export const Information = ({ recipe, servings }: InformationProps) => {
   const { time, difficulty, author, portions } = recipe[0]
 
   const items = [
-    { key: 'timer', icon: <TimerLine />, label: timeConvert(time) },
+    { key: 'timer', icon: <TimerSolid />, label: timeConvert(time) },
     {
       key: 'portions',
-      icon: <PortionsLine />,
+      icon: <PortionsSolid />,
       label: `${servings ?? parsePortions(portions)}`,
     },
     { key: 'difficulty', icon: <DifficultyBars level={difficulty} />, label: difficulty },
-    { key: 'hat', icon: <CookHatLine />, label: author },
+    { key: 'hat', icon: <CookHatSolid />, label: author },
   ].filter((item) => item.label)
 
   return (
