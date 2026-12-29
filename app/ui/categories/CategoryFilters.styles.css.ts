@@ -9,20 +9,23 @@ export const filterBar = style({
   alignItems: 'center',
   justifyContent: 'center',
   gap: 10,
-  marginBottom: 20,
   '@media': {
     'screen and (max-width: 639px)': {
       gap: 8,
-      marginBottom: 16,
     },
   },
 })
 
-export const filterLabel = style({
-  fontSize: 13,
-  fontWeight: 600,
-  color: vars.color.primary.dark,
-  marginRight: 2,
+// Las cards van dentro de TopLevelWrapper, que tiene paddingTop: 64 (pensado
+// para cuando es lo primero de la página). Aquí ya tenemos los filtros encima,
+// así que recuperamos parte de ese espacio para que no quede un hueco enorme.
+export const resultsSlot = style({
+  marginTop: -44,
+  '@media': {
+    'screen and (max-width: 639px)': {
+      marginTop: -8,
+    },
+  },
 })
 
 export const chip = style({
@@ -60,8 +63,17 @@ export const chipActive = style({
   },
 })
 
+// Alineado con el contenido interno del footer (footerContent: maxWidth 1290
+// centrado), para que el mensaje empiece donde empieza el texto del footer.
 export const emptyState = style({
+  maxWidth: 1290,
+  margin: '0 auto',
+  padding: '24px 0',
   color: vars.color.utility[500],
   fontSize: 15,
-  padding: '24px 8px',
+  '@media': {
+    'screen and (max-width: 639px)': {
+      padding: '16px 16px',
+    },
+  },
 })

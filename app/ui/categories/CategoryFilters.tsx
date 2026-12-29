@@ -6,9 +6,9 @@ import { Recipe } from '@/lib/types'
 import { CardContainer } from '../card/CardContainer'
 import {
   filterBar,
-  filterLabel,
   chip,
   chipActive,
+  resultsSlot,
   emptyState,
 } from './CategoryFilters.styles.css'
 
@@ -44,7 +44,6 @@ export const CategoryFilters = ({ recipes }: { recipes: Recipe[] }) => {
   return (
     <>
       <div className={filterBar} role="group" aria-label="Filtros de recetas">
-        <span className={filterLabel}>Filtrar por</span>
         {DIFFICULTIES.map((value) => {
           const active = difficulties.includes(value)
           return (
@@ -70,7 +69,9 @@ export const CategoryFilters = ({ recipes }: { recipes: Recipe[] }) => {
       </div>
 
       {filtered.length ? (
-        <CardContainer recipes={filtered} hasCategory />
+        <div className={resultsSlot}>
+          <CardContainer recipes={filtered} hasCategory />
+        </div>
       ) : (
         <p className={emptyState}>No hay recetas con estos filtros.</p>
       )}
