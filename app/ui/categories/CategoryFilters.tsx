@@ -6,7 +6,6 @@ import { Recipe } from '@/lib/types'
 import { CardContainer } from '../card/CardContainer'
 import {
   filterBar,
-  filterGroup,
   filterLabel,
   chip,
   chipActive,
@@ -45,24 +44,21 @@ export const CategoryFilters = ({ recipes }: { recipes: Recipe[] }) => {
   return (
     <>
       <div className={filterBar} role="group" aria-label="Filtros de recetas">
-        <div className={filterGroup}>
-          <span className={filterLabel}>Dificultad</span>
-          {DIFFICULTIES.map((value) => {
-            const active = difficulties.includes(value)
-            return (
-              <button
-                key={value}
-                type="button"
-                aria-pressed={active}
-                className={clsx(chip, active && chipActive)}
-                onClick={() => toggleDifficulty(value)}
-              >
-                {value}
-              </button>
-            )
-          })}
-        </div>
-
+        <span className={filterLabel}>Filtrar por</span>
+        {DIFFICULTIES.map((value) => {
+          const active = difficulties.includes(value)
+          return (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={active}
+              className={clsx(chip, active && chipActive)}
+              onClick={() => toggleDifficulty(value)}
+            >
+              {value}
+            </button>
+          )
+        })}
         <button
           type="button"
           aria-pressed={quickOnly}

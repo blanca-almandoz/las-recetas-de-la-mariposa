@@ -7,21 +7,15 @@ export const filterBar = style({
   display: 'flex',
   flexWrap: 'wrap',
   alignItems: 'center',
-  gap: 16,
+  justifyContent: 'center',
+  gap: 10,
   marginBottom: 20,
   '@media': {
     'screen and (max-width: 639px)': {
-      gap: 10,
+      gap: 8,
       marginBottom: 16,
     },
   },
-})
-
-export const filterGroup = style({
-  display: 'flex',
-  alignItems: 'center',
-  flexWrap: 'wrap',
-  gap: 8,
 })
 
 export const filterLabel = style({
