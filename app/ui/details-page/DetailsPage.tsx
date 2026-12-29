@@ -141,6 +141,7 @@ const DetailsPage = ({ recipe }: DetailsPageType) => {
           <div className={leftColumn}>
             <BackButton fallbackHref={`/recipes/${category}`} />
             <div className={recipeTitle}>{title.toUpperCase()}</div>
+            <Information recipe={recipe} servings={servings} />
             <div
               style={{
                 flexGrow: 1,
@@ -150,10 +151,10 @@ const DetailsPage = ({ recipe }: DetailsPageType) => {
                   ? 'flex-start'
                   : 'space-between',
                 gap: 24,
+                marginTop: 8,
               }}
             >
               {ingredientsBlock}
-              <Information recipe={recipe} servings={servings} />
             </div>
           </div>
           <div className={rightColumn} ref={rightColumnRef}>
@@ -169,12 +170,10 @@ const DetailsPage = ({ recipe }: DetailsPageType) => {
           <div className="px-6 md:px-8">
             <BackButton fallbackHref={`/recipes/${category}`} />
             <div className={recipeTitle}>{title.toUpperCase()}</div>
+            <Information recipe={recipe} servings={servings} />
           </div>
           <div>
             <ImageComponent />
-          </div>
-          <div className="px-6 md:px-8">
-            <Information recipe={recipe} servings={servings} />
           </div>
           <div className="px-6 md:px-8">
             {ingredientsBlock}

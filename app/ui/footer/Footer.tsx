@@ -70,7 +70,7 @@ const Footer = ({ hasMargin = true }: FooterProps) => {
         </div>
 
         <div className={bottomRow}>
-          <span>© 2026 Las recetas de la mariposa</span>
+          <span>© 2020 Las recetas de la mariposa</span>
           <span>Hecho con cariño en casa</span>
         </div>
       </div>

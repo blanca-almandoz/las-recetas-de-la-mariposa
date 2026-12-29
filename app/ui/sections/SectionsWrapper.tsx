@@ -25,8 +25,9 @@ const SectionsWrapper = () => {
                 <Image
                   src={item.image}
                   alt={item.title}
-                  width={60}
-                  height={60}
+                  fill
+                  sizes="112px"
+                  style={{ objectFit: 'contain' }}
                 />
               </span>
               <span className={sectionTitle}>{item.title}</span>

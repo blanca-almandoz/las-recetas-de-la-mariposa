@@ -25,6 +25,8 @@ export const recipeWrapperMobile = style({
     'screen and (max-width: 767px)': {
       // Con el padding de 64 px del wrapper global, esto deja ~8 px entre la barra y "Atrás".
       marginTop: -44,
+      // Separación más ajustada entre secciones (texto ↔ foto ↔ ingredientes) en móvil.
+      gap: 14,
     },
     // En móvil el wrapper global tiene 24 px de padding superior: 24 - 16 = 8 px.
     'screen and (max-width: 639px)': {
@@ -57,7 +59,7 @@ export const recipeTitle = style({
   lineHeight: 1.1,
   '@media': {
     'screen and (max-width: 887px)': {
-      fontSize: 24,
+      fontSize: 22,
     },
   },
 })
@@ -195,7 +197,7 @@ export const stepNum = style({
   width: 26,
   height: 26,
   borderRadius: '50%',
-  background: vars.color.primary.light,
+  background: vars.color.primary.soft,
   color: vars.color.primary.dark,
   fontWeight: 700,
   fontSize: 14,
@@ -219,47 +221,52 @@ export const listedSteps = style({
   },
 })
 
-/* ---- Caja de información ---- */
-export const infoContent = style({
+/* ---- Línea de metadatos (tiempo · raciones · dificultad · autor) ---- */
+export const infoRow = style({
   display: 'flex',
   alignItems: 'center',
-  gap: 12,
-  '@media': {
-    'screen and (max-width: 768px)': {
-      padding: '8px 0',
-      gap: 0,
-      flexDirection: 'column',
-      alignItems: 'center',
-    },
-  },
-})
-
-export const infoWrapper = style({
-  display: 'flex',
-  flexDirection: 'column',
+  flexWrap: 'wrap',
   gap: 14,
-  backgroundColor: vars.color.primary.light,
-  borderRadius: 16,
-  width: 330,
-  padding: '22px 24px',
+  marginTop: 12,
+  marginBottom: 4,
+  // Ocultar la barra de scroll que aparece en móvil cuando la línea no cabe entera.
+  scrollbarWidth: 'none',
+  selectors: {
+    '&::-webkit-scrollbar': {
+      display: 'none',
+    },
+  },
   '@media': {
-    'screen and (max-width: 768px)': {
-      width: '100%',
-      display: 'grid',
-      gridTemplateColumns: 'repeat(4, 1fr)',
-      padding: '12px 8px',
-      gap: 0,
-      alignItems: 'center',
+    // En móvil nunca se parte en dos líneas: una sola fila, y si no cabe se puede
+    // desplazar en horizontal en lugar de saltar de línea.
+    'screen and (max-width: 887px)': {
+      flexWrap: 'nowrap',
+      overflowX: 'auto',
+      gap: 9,
     },
   },
 })
 
-export const infoText = style({
-  fontWeight: 600,
+export const infoItem = style({
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: 8,
+  fontSize: 15,
+  fontWeight: 500,
+  color: vars.color.body,
+  whiteSpace: 'nowrap',
+  flex: '0 0 auto',
   '@media': {
     'screen and (max-width: 887px)': {
-      fontSize: 14,
-      textAlign: 'center',
+      fontSize: 13.5,
+      gap: 6,
     },
   },
+})
+
+export const infoDivider = style({
+  flex: '0 0 auto',
+  width: 1,
+  height: 18,
+  backgroundColor: vars.color.utility[300],
 })

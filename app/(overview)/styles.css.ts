@@ -16,9 +16,12 @@ export const headerOuter = style({
 export const header = style({
   display: 'grid',
   gridTemplateColumns: 'repeat(12, 1fr)',
-  borderRadius: 24,
+  borderRadius: 16,
   overflow: 'hidden',
   minHeight: 460,
+  backgroundColor: vars.color.white,
+  border: `1px solid ${vars.color.utility[200]}`,
+  boxShadow: '0 18px 40px -28px rgba(41, 45, 68, .5)',
 })
 
 export const headerImage = style({
@@ -29,7 +32,7 @@ export const headerImage = style({
 
 export const headerText = style({
   gridColumn: 'span 5',
-  backgroundColor: vars.color.primary.light,
+  backgroundColor: vars.color.white,
   padding: '56px 52px',
   display: 'flex',
   flexDirection: 'column',
@@ -37,6 +40,32 @@ export const headerText = style({
   fontSize: 16,
   lineHeight: 1.8,
   color: vars.color.body,
+})
+
+// Titular "Nuestra historia" con la barrita verde de acento.
+export const introHeading = style({
+  display: 'flex',
+  alignItems: 'center',
+  gap: 10,
+  marginBottom: 18,
+  fontSize: 13,
+  fontWeight: 700,
+  letterSpacing: 1,
+  textTransform: 'uppercase',
+  color: vars.color.primary.dark,
+  '::before': {
+    content: '""',
+    width: 24,
+    height: 3,
+    borderRadius: 2,
+    backgroundColor: vars.color.primary.dark,
+  },
+})
+
+// "¡A disfrutar!" destacado en verde.
+export const introOutro = style({
+  fontWeight: 700,
+  color: vars.color.primary.dark,
 })
 
 export const headerMobile = style({
@@ -54,8 +83,10 @@ export const contentMobile = style({
   flexDirection: 'column',
   alignItems: 'center',
   gap: 20,
-  backgroundColor: vars.color.primary.light,
-  borderRadius: 20,
+  backgroundColor: vars.color.white,
+  border: `1px solid ${vars.color.utility[200]}`,
+  boxShadow: '0 16px 36px -26px rgba(41, 45, 68, .5)',
+  borderRadius: 14,
   padding: 24,
 })
 

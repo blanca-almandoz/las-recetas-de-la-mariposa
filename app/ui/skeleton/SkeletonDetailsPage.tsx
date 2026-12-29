@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import {
   recipeWrapper,
   recipeWrapperMobile,
@@ -7,8 +8,9 @@ import {
   recipeCommentImage,
   leftColumn,
   rightColumn,
-  infoWrapper,
-  infoContent,
+  infoRow,
+  infoItem,
+  infoDivider,
 } from '../details-page/styles.css'
 import { skeletonBlock, skeletonLine } from './styles.css'
 
@@ -39,24 +41,23 @@ const ListSkeleton = ({ groups }: { groups: number[] }) => (
   </>
 )
 
-// Igual que Information: cuatro datos con icono (tiempo, raciones, dificultad y autor)
+// Igual que Information: cuatro datos con icono en una sola línea bajo el título
 const InfoSkeleton = () => (
-  <div className={infoWrapper}>
+  <div className={infoRow}>
     {Array.from({ length: 4 }).map((_, index) => (
-      <div key={index}>
-        <div className={infoContent}>
-          <div style={{ width: 24, display: 'flex', justifyContent: 'center' }}>
-            <div
-              className={skeletonBlock}
-              style={{ width: 20, height: 20, borderRadius: '50%' }}
-            />
-          </div>
+      <Fragment key={index}>
+        {index > 0 && <span className={infoDivider} />}
+        <span className={infoItem}>
+          <div
+            className={skeletonBlock}
+            style={{ width: 20, height: 20, borderRadius: '50%' }}
+          />
           <div
             className={skeletonLine}
-            style={{ width: 70, height: 12, marginBottom: 0 }}
+            style={{ width: 48, height: 12, marginBottom: 0 }}
           />
-        </div>
-      </div>
+        </span>
+      </Fragment>
     ))}
   </div>
 )
@@ -75,7 +76,7 @@ const ImageSkeleton = () => (
   </div>
 )
 
-// Escritorio: izquierda con título, ingredientes e información; derecha con imagen y pasos
+// Escritorio: izquierda con título, información e ingredientes; derecha con imagen y pasos
 const DesktopLayout = () => (
   <div className={recipeWrapper}>
     <div className={leftColumn}>
@@ -85,17 +86,17 @@ const DesktopLayout = () => (
           style={{ width: '70%', height: 32, marginBottom: 0 }}
         />
       </div>
+      <InfoSkeleton />
       <div
         style={{
           flexGrow: 1,
           display: 'flex',
           flexDirection: 'column',
-          justifyContent: 'space-between',
           gap: 24,
+          marginTop: 8,
         }}
       >
         <ListSkeleton groups={[6]} />
-        <InfoSkeleton />
       </div>
     </div>
     <div className={rightColumn}>
@@ -105,7 +106,7 @@ const DesktopLayout = () => (
   </div>
 )
 
-// Móvil: título, imagen, información, ingredientes y pasos, uno debajo de otro
+// Móvil: título, información, imagen, ingredientes y pasos, uno debajo de otro
 const MobileLayout = () => (
   <div className={recipeWrapperMobile}>
     <div className="px-6 md:px-8">
@@ -115,10 +116,10 @@ const MobileLayout = () => (
           style={{ width: '70%', height: 24, marginBottom: 0 }}
         />
       </div>
+      <InfoSkeleton />
     </div>
     <div>
       <ImageSkeleton />
-      <InfoSkeleton />
     </div>
     <div style={{ paddingLeft: 8 }}>
       <ListSkeleton groups={[6]} />

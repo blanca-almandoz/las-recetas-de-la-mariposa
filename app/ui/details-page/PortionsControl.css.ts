@@ -6,9 +6,10 @@ export const portionsControl = style({
   alignItems: 'center',
   gap: 12,
   alignSelf: 'flex-start',
-  padding: '6px 6px 6px 14px',
+  padding: '7px 8px 7px 16px',
   borderRadius: 999,
-  backgroundColor: vars.color.primary.light,
+  // Verde suave: el mismo aire que el verde de marca pero menos saturado.
+  backgroundColor: vars.color.primary.soft,
 })
 
 export const portionsLabel = style({
@@ -19,12 +20,12 @@ export const portionsLabel = style({
 
 export const optionGroup = style({
   display: 'flex',
-  gap: 4,
+  gap: 6,
 })
 
 export const optionButton = style({
-  minWidth: 36,
-  height: 32,
+  minWidth: 38,
+  height: 34,
   padding: '0 10px',
   borderRadius: 999,
   border: `1px solid ${vars.color.primary.dark}`,
@@ -36,11 +37,11 @@ export const optionButton = style({
   selectors: {
     '&:hover': {
       backgroundColor: vars.color.primary.dark,
-      color: vars.color.primary.light,
+      color: vars.color.white,
     },
     '&[aria-checked="true"]': {
       backgroundColor: vars.color.primary.dark,
-      color: vars.color.primary.light,
+      color: vars.color.white,
     },
     '&:focus-visible': {
       outline: `2px solid ${vars.color.primary.dark}`,

@@ -5,14 +5,13 @@ import { style } from '@vanilla-extract/css'
 // home (que es todo blanco). Las cards y los dibujos se mantienen; aquí solo
 // cambia el fondo que los envuelve.
 export const sectionsPanel = style({
-  backgroundColor: vars.color.primary.light,
-  border: '1px solid rgba(111, 143, 114, .2)',
-  borderRadius: 24,
+  backgroundColor: vars.color.primary.soft,
+  borderRadius: 16,
   padding: '24px 26px 20px',
   boxShadow: '0 10px 30px -22px rgba(41, 45, 68, .35)',
   '@media': {
     'screen and (max-width: 639px)': {
-      borderRadius: 20,
+      borderRadius: 14,
       padding: '20px 16px 16px',
     },
   },
@@ -64,11 +63,12 @@ export const sectionItem = style({
 })
 
 export const sectionIlustration = style({
-  width: 62,
-  height: 62,
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
+  // Caja ancha y baja: con object-fit contain, la ALTURA es el límite para
+  // todos los dibujos (son apaisados), así que todos salen a la misma altura
+  // (58px) y se ven del mismo tamaño pese a tener proporciones distintas.
+  position: 'relative',
+  width: 112,
+  height: 58,
 })
 
 export const sectionTitle = style({
