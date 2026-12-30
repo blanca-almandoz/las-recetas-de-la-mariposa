@@ -1,8 +1,29 @@
-import { RefObject, useEffect, useState } from 'react'
-import { nextHeaderState } from '@/lib/headerVisibility'
+import { RefObject, useEffect, useRef, useState } from 'react'
+import { nextHeaderState, shouldScrollToTop } from '@/lib/headerVisibility'
 
 export function useHideOnScroll(ref: RefObject<HTMLElement>, pathname: string) {
   const [hidden, setHidden] = useState(false)
+  const previousPath = useRef(pathname)
+  // Ruta a la que se ha llegado con Atrás/Adelante.
+  const historyPath = useRef<string | null>(null)
+
+  useEffect(() => {
+    const onPopState = () => {
+      historyPath.current = window.location.pathname
+    }
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+  }, [])
+
+  useEffect(() => {
+    if (
+      shouldScrollToTop(previousPath.current, pathname, historyPath.current)
+    ) {
+      window.scrollTo(0, 0)
+    }
+    previousPath.current = pathname
+    historyPath.current = null
+  }, [pathname])
 
   useEffect(() => {
     let state = { hidden: false, lastY: window.scrollY }

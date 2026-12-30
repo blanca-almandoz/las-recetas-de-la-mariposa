@@ -18,3 +18,13 @@ export function nextHeaderState(
 
   return { hidden: delta > 0, lastY: y }
 }
+
+// Next no vuelve arriba al navegar si el contenido nuevo ya "se ve", aunque
+// esté tapado por el header sticky. En Atrás/Adelante se respeta el scroll.
+export function shouldScrollToTop(
+  previousPath: string,
+  path: string,
+  historyPath: string | null
+) {
+  return previousPath !== path && historyPath !== path
+}

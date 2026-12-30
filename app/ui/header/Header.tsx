@@ -51,7 +51,9 @@ const Header = () => {
         <Image className={bfly} src="/logo.svg" width={40} height={40} alt="" />
         <span
           className={
-            pathname === '/' ? wordmark : `${wordmark} ${wordmarkHiddenOnMobile}`
+            pathname === '/'
+              ? wordmark
+              : `${wordmark} ${wordmarkHiddenOnMobile}`
           }
         >
           <Image
