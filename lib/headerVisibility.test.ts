@@ -1,6 +1,10 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
-import { nextHeaderState, shouldScrollToTop } from './headerVisibility'
+import {
+  isStickyHeader,
+  nextHeaderState,
+  shouldScrollToTop,
+} from './headerVisibility'
 
 const HEIGHT = 200
 
@@ -37,5 +41,22 @@ describe('shouldScrollToTop', () => {
 
   it('no hace nada si la ruta no cambia', () => {
     assert.equal(shouldScrollToTop('/a', '/a', null), false)
+  })
+})
+
+describe('isStickyHeader', () => {
+  it('es sticky en listados con scroll largo', () => {
+    for (const path of ['/recipes/main', '/coleccion/veganas', '/search']) {
+      assert.equal(isStickyHeader(path, 3000, 800), true, path)
+    }
+  })
+
+  it('no es sticky en un listado corto', () => {
+    assert.equal(isStickyHeader('/recipes/main', 1600, 800), false)
+  })
+
+  it('nunca es sticky en el home ni en el detalle', () => {
+    assert.equal(isStickyHeader('/', 5000, 800), false)
+    assert.equal(isStickyHeader('/recipes/main/lentejas', 5000, 800), false)
   })
 })
