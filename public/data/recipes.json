@@ -4850,9 +4850,9 @@
     "steps": {
       "Preparación": [
         "Precalentar el horno a 200º (calor arriba y abajo) para hornear la calabaza.",
-        "Cortar la calabaza por la mitad y quitar la pulpa y las semillas. Poner las dos mitadades boca abajo en la bandeja del horno forrada con papel aluminio.",
+        "Cortar la calabaza por la mitad y quitar la pulpa y las semillas. Poner las dos mitadades boca abajo en la bandeja del horno forrada con papel aluminio o papel de horno.",
         "Hornear durante 45 minutos. Después, con una cuchara ir vaciando la calabaza (sin piel) hasta tener la cantidad necesaria - se puede usar el resto para un puré.",
-        "Mientras, en un bol, mezclar los ingredientes secos (harina, levadura, bicarbonato, canela, jengibre, clavo, nuez moscada y sal)",
+        "Mientras la calabaza está en el horno, en un bol, mezclar los ingredientes secos (harina, levadura, bicarbonato, canela, jengibre, clavo, nuez moscada y sal)",
         "En otro bol, mezclar los azúcares y batir junto con la vainilla y añadir uno a uno los huevos.",
         "Añadir la calabaza asada y el aceite y batir hasta que estén completamente combinados. Con una espátula, añadir poco a poco la mezcla seca a la de los azúcares.",
         "Añadir la mitad de las chocolate chips y reserva la otra mitad para decorar por encima.",
@@ -5006,10 +5006,14 @@
     "steps": {
       "Preparación": [
         "Poner una cazuela con agua a hervir para cocer la pasta. Guardar un poco de agua de cocción para la salsa.",
-        "Cortar el puerro en rodajas finas. En una sartén, pochar el puerro con las guindillas. Añadir la calabaza cortada en trozos.",
+        "Cortar el puerro en rodajas finas. En una sartén, pochar el puerro con las guindillas. Añadir la calabaza cortada en trozos (seguir los pasos de Calabaza abajo si no está ya hecha).",
         "Retirar las guindillas y añadir la nata con sal y pimienta, que vaya quedando cremosa la salsa.",
         "Triturar la salsa en la batidora, añadir dos cucharadas de agua de cocción de la pasta y un poco de parmesano. Probar por si hay que ajustar pimienta o sal.",
         "Volver a verter la salsa en la sartén y añadir los macarrones. Mezclar todo bien y voilà."
+      ],
+      "Calabaza": [
+        "Precalentar el horno a 200º (calor arriba y abajo) para hornear la calabaza.",
+        "Cortar la calabaza por la mitad y quitar la pulpa y las semillas. Poner las dos mitadades boca abajo en la bandeja del horno forrada con papel aluminio o papel de horno."
       ]
     },
     "ingredients": {
@@ -5760,20 +5764,18 @@
     "steps": {
       "Preparación": [],
       "Salsa de arándanos": [
-        "Limpiar los arándanos y ponerlos en una cazuela junto con la miel y el zumo de limón. Poner a fuego muy suave,",
-        "Remover de vez en cuando."
+        "Limpiar los arándanos y ponerlos en una cazuela junto con la miel y el zumo de limón. Poner a fuego muy suave.",
+        "Remover de vez en cuando durante 15 minutos."
       ],
-      "Puré de patata": [
-        "Lavamos y ponemos a hervir las patatas durante aproximadamente 30 minutos. Una vez hechas, las pelamos y machacamos. Le añadimos dos cucharadas de mantequilla y la sal."
+      "Puré de batata": [
+        "Lavar y poner a hervir las batatas durante aproximadamente 20 minutos. Pinchar con el cuchillo para asegurarse de que están bien cocidas.",
+        "Una vez hechas, pelar y machacar en un bol. Añadir dos cucharadas de mantequilla y sal. Mezclar bien. Para emplatar, usar un molde para dar forma."
       ],
       "Gajos de pera": [
-        "Cortamos las dos peras en gajos, las pelamos y eliminamos las pepitas. Las ponemos a fuego muy suave con dos cucharadas de mantequilla. En 10 minutos estarán hechas."
+        "Cortar las dos peras en gajos, pelar y eliminar las pepitas. Poner a fuego muy suave en una sartén con dos cucharadas de mantequilla. En 10 minutos estarán hechas."
       ],
       "Confit de pato": [
         "Se compra ya cocinado en su grasa. Solo hay que calentarlo en el horno durante unos 12 minutos a 200/220º hasta que la piel se dore."
-      ],
-      "Emplatado": [
-        "Emplatar el confit junto con el puré de patata utilizando un molde para darle forma, las peras y la salsa de arándanos."
       ]
     },
     "ingredients": {
@@ -5782,12 +5784,24 @@
         "200 g de arándanos",
         "Jugo de 1 limón",
         "2 cucharadas de miel"
+      ],
+      "Puré de batata": [
+        "2 batatas",
+        "Mantequilla",
+        "Sal"
+      ],
+      "Gajos de pera": [
+        "2 peras",
+        "Mantequilla"
+      ],
+      "Confit de pato": [
+        "1 lata de confit de pato para 4 personas"
       ]
     },
-    "difficulty": "Medio",
+    "difficulty": "Difícil",
     "category": "main",
-    "time": "",
-    "portions": "",
+    "time": "120",
+    "portions": "4",
     "collections": [
       "navidad"
     ],
