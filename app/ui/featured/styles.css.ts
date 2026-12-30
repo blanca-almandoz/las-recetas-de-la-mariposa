@@ -9,8 +9,8 @@ export const featuredBadge = style({
   top: 10,
   left: 10,
   zIndex: 3,
-  width: 30,
-  height: 30,
+  width: 36,
+  height: 36,
   borderRadius: '50%',
   backgroundColor: '#fff',
   boxShadow: '0 2px 6px rgba(41, 45, 68, .25)',
@@ -20,8 +20,8 @@ export const featuredBadge = style({
   '@media': {
     'screen and (max-width: 767px)': {
       top: 'auto',
-      bottom: 12,
-      left: 12,
+      bottom: 10,
+      left: 10,
     },
   },
 })

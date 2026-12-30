@@ -4,8 +4,8 @@ import { featuredBadge } from './styles.css'
 export const FeaturedBadge = () => (
   <span className={featuredBadge} title="Receta estrella" aria-label="Receta estrella">
     <svg
-      width="18"
-      height="18"
+      width="20"
+      height="20"
       viewBox="0 0 24 24"
       fill="#F5B301"
       xmlns="http://www.w3.org/2000/svg"

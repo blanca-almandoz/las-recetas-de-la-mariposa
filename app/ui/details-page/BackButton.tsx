@@ -34,8 +34,8 @@ export const BackButton = ({
       aria-label="Atrás"
     >
       <svg
-        width="22"
-        height="18"
+        width="20"
+        height="17"
         viewBox="0 0 16 14"
         fill="none"
         aria-hidden="true"

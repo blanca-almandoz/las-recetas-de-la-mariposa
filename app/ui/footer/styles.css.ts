@@ -6,11 +6,11 @@ export const footerWrapper = style({
   color: vars.color.body,
   // Mismo divider que separa el header del contenido: línea fina gris.
   borderTop: `1px solid ${vars.color.utility[200]}`,
-  padding: '56px 64px',
+  padding: '30px 64px',
   boxSizing: 'border-box',
   '@media': {
     'screen and (max-width: 639px)': {
-      padding: '32px 24px',
+      padding: '18px 24px',
     },
   },
 })
@@ -20,7 +20,7 @@ export const footerContent = style({
   margin: '0 auto',
   display: 'flex',
   flexDirection: 'column',
-  gap: 40,
+  gap: 26,
 })
 
 export const footerTop = style({
@@ -107,7 +107,7 @@ export const navLink = style({
 
 export const bottomRow = style({
   borderTop: `1px solid ${vars.color.utility[200]}`,
-  paddingTop: 20,
+  paddingTop: 14,
   display: 'flex',
   justifyContent: 'space-between',
   flexWrap: 'wrap',

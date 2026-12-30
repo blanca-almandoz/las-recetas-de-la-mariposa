@@ -70,6 +70,13 @@ export const recipeTitle = style({
 export const recipeContentImage = style({
   height: 349,
   '@media': {
+    // Desktop: foto en 4:3 (más cuadrada, sin recortar lo importante), ocupando
+    // toda la columna.
+    'screen and (min-width: 768px)': {
+      width: '100%',
+      height: 'auto',
+      aspectRatio: '4 / 3',
+    },
     'screen and (max-width: 639px)': {
       width: '100%',
       height: 320,
@@ -201,6 +208,22 @@ export const bulletItem = style({
       height: 6,
       borderRadius: '50%',
       background: vars.color.primary.dark,
+    },
+  },
+})
+
+// Enlace de un ingrediente que es, a su vez, otra receta (p. ej. "bechamel").
+export const ingredientLink = style({
+  color: vars.color.primary.dark,
+  fontWeight: 600,
+  textDecoration: 'underline',
+  textUnderlineOffset: 2,
+  textDecorationColor: vars.color.primary.light,
+  transition: 'color .15s, text-decoration-color .15s',
+  selectors: {
+    '&:hover': {
+      color: vars.color.body,
+      textDecorationColor: vars.color.primary.dark,
     },
   },
 })

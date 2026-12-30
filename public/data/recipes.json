@@ -80,8 +80,8 @@
     "ingredients": {
       "Ingredientes": [
         "2 calabacines o berenjenas",
-        "Un poco de harina para rebozar",
         "1 huevo",
+        "Harina para rebozar",
         "Sal"
       ]
     },
@@ -110,10 +110,10 @@
     "ingredients": {
       "Ingredientes": [
         "12 champiñones",
-        "125 g jamón serrano picado",
-        "100 grs queso rallado",
+        "125 gr jamón serrano picado",
+        "100 gr queso rallado",
         "1 cebolla",
-        "Bechamel",
+        "{{Bechamel}}",
         "Pimienta",
         "Sal"
       ]
@@ -317,7 +317,9 @@
     "category": "starters",
     "time": "10",
     "portions": "",
-    "collections": [],
+    "collections": [
+      "navidad"
+    ],
     "subgroup": "",
     "image": "/images/recipes/gilda-comoda.webp",
     "date": "25/04/2020",
@@ -339,10 +341,10 @@
     },
     "ingredients": {
       "Ingredientes": [
-        "6 Huevos",
+        "6 huevos",
         "1 cebolla",
         "2 latas de atún",
-        "4 - 5 cucharadas de mayonesa",
+        "4-5 cucharadas de mayonesa",
         "Aceitunas sin hueso"
       ]
     },
@@ -401,7 +403,7 @@
     },
     "ingredients": {
       "Ingredientes": [
-        "Masa Brisa redonda de buitoni",
+        "1 masa Brisa redonda de buitoni",
         "125 g queso grullere",
         "8 huevos",
         "1 bolsa de brotes de espinacas 160 g aprox",
@@ -434,7 +436,7 @@
     },
     "ingredients": {
       "Ingredientes": [
-        "Masa quebrada redonda de marca Buitoni o Casa Tarradellas o hecha en casa",
+        "1 masa quebrada redonda de marca Buitoni o Casa Tarradellas o hecha en casa",
         "1 cebolleta",
         "200 g queso emmental o gruyère",
         "250 g lacón cocido cortado en trozos",
@@ -473,11 +475,11 @@
     "ingredients": {
       "Ingredientes": [
         "Txistorra",
-        "Aceite",
-        "Pimentón",
         "1 cebolla",
         "8 yemas de huevo",
         "Perejil",
+        "Aceite",
+        "Pimentón",
         "Sal"
       ]
     },
@@ -604,9 +606,9 @@
     "ingredients": {
       "Ingredientes": [
         "Puntas de espárragos",
-        "Vinagreta",
         "Harina tempura",
-        "1 huevo"
+        "1 huevo",
+        "{{Vinagreta}}"
       ]
     },
     "difficulty": "Fácil",
@@ -673,7 +675,7 @@
         "1 berenjena",
         "1 pimiento rojo",
         "2 pimientos verdes",
-        "400 g tomate frito (2 vasos)",
+        "400 g {{tomate frito}} (2 vasos)",
         "Pimienta",
         "Sal"
       ]
@@ -767,7 +769,7 @@
         "2 pimientos verdes",
         "1/2 pimiento rojo",
         "3 latas de atún",
-        "Tomate frito"
+        "{{Tomate frito}}"
       ]
     },
     "difficulty": "Medio",
@@ -890,17 +892,17 @@
     "title": "Albóndigas",
     "steps": {
       "Preparación": [],
-      "Salsa española": [
-        "Laminar la zanahoria lo más finita posible ya que la zanahoria tarda mucho en hacerse. Cortar la cebolla y el pimiento, picar el ajo y poner todas las verduras en una sartén a fuego medio. Echar un poco de sal. Tapar la sartén para que vaya más rápido.",
-        "Cuando las verduras estén pochadas, pasar por un colador para quitar el aceite restante y que la salsa quede más ligera. Echar las verduras en una cazuela a fuego alto, añadir el vaso de vino y esperar hasta que el alcohol se evapore. Añadir el tomate laminado (o 3 cucharadas de tomate frito).",
-        "Triturar en la propia cazuela con la batidora. Si queda muy espesa, añadir un poco de agua hasta que quede una textura cremosa. Añadir sal."
-      ],
       "Albóndigas": [
         "Poner la miga de pan en un bol. Vertir la leche y dejar que la miga se empape bien. La miga de pan va a dar jugosidad a las albóndigas.",
         "Escurrir un poco la leche y desmigar el pan en un bol. Añadir la carne picada. Mezclar bien la carne con el pan. No pueden quedar trozos grandes de pan.",
         "Añadir el huevo, el ajo y el perejil muy picaditos. Salpimentar. Mezclar bien con las manos.",
         "Poner harina en un plato. Formar bolitas de carne con las manos (tamaño al gusto) y rebozar por la harina.",
         "Freir en una sartén con abundante aceite caliente. Cuando estén doradas, retirar a un plato con papel de cocina para eliminar el aceite sobrante. No dejar mucho tiempo las albóndigas en la sartén para que queden jugosas y no se sequen (1-2min)."
+      ],
+      "Salsa española": [
+        "Laminar la zanahoria lo más finita posible ya que la zanahoria tarda mucho en hacerse. Cortar la cebolla y el pimiento, picar el ajo y poner todas las verduras en una sartén a fuego medio. Echar un poco de sal. Tapar la sartén para que vaya más rápido.",
+        "Cuando las verduras estén pochadas, pasar por un colador para quitar el aceite restante y que la salsa quede más ligera. Echar las verduras en una cazuela a fuego alto, añadir el vaso de vino y esperar hasta que el alcohol se evapore. Añadir el tomate laminado (o 3 cucharadas de tomate frito).",
+        "Triturar en la propia cazuela con la batidora. Si queda muy espesa, añadir un poco de agua hasta que quede una textura cremosa. Añadir sal."
       ],
       "Emplatado": [
         "Añadir las albóndigas a la cazuela con la salsa.",
@@ -963,8 +965,8 @@
         "1 cebolla",
         "2 dientes de ajo",
         "1 pimiento verde",
-        "1 vasito de tomate frito",
-        "Bechamel",
+        "1 vasito de {{tomate frito}}",
+        "{{Bechamel}}",
         "Queso rallado",
         "Orégano",
         "Pimienta",
@@ -1172,7 +1174,7 @@
         "6 plátanos",
         "6 huevos",
         "1 hoja de laurel",
-        "Tomate frito",
+        "{{Tomate frito}}",
         "Aceite",
         "Sal"
       ]
@@ -1275,7 +1277,7 @@
         "1/2 conejo",
         "1 pimiento rojo",
         "1 cebolla",
-        "Tomate frito",
+        "{{Tomate frito}}",
         "Especias arroces"
       ]
     },
@@ -1872,16 +1874,16 @@
         "1 pimiento verde",
         "1 puerro",
         "2 dientes de ajo",
-        "harina",
+        "Harina",
         "200 ml de vino tinto",
         "400 ml de salsa de tomate",
         "½ l de caldo de carne (o agua)",
-        "aceite de oliva virgen extra",
-        "sal",
-        "pimienta",
+        "Aceite de oliva virgen extra",
         "2 clavos",
         "1 hoja de laurel",
-        "perejil"
+        "Perejil",
+        "Pimienta",
+        "Sal"
       ]
     },
     "difficulty": "Difícil",
@@ -2077,7 +2079,7 @@
         "1 cebolla",
         "8 rodajas de chorizo (un poco gordas) - recomendado chorizo de La Rioja",
         "1 diente de ajo",
-        "1 bote de tomate frito (150ml aprox)",
+        "1 bote de {{tomate frito}} (150ml aprox)",
         "250cl de cerveza (si no se puede usar caldo)",
         "1 guindilla (opcional)",
         "1 cucharadita de pimentón dulce",
@@ -2118,10 +2120,10 @@
         "3 champiñones",
         "1 cebolleta grande (cebollas con rabo)",
         "1 pimiento verde pequeño",
-        "Tomate frito",
+        "{{Tomate frito}}",
         "200 g de carne picada",
         "1 dientes de ajo",
-        "1/2 l bechamel",
+        "1/2 l {{bechamel}}",
         "Queso rallado",
         "Aceite",
         "Pimienta",
@@ -2155,7 +2157,7 @@
         "1 cebolleta",
         "1 diente de ajo",
         "Champiñones",
-        "Tomate frito",
+        "{{Tomate frito}}",
         "Queso rallado al gusto",
         "Orégano",
         "Pimienta",
@@ -2356,8 +2358,8 @@
         "3 zanahorias",
         "1 cebolla",
         "2 dientes de ajo",
-        "1 vasito tomate frito",
-        "Bechamel (850 gr)",
+        "1 vasito {{tomate frito}}",
+        "{{Bechamel}} (850 gr)",
         "Queso rallado",
         "Orégano",
         "Pimienta",
@@ -2389,8 +2391,8 @@
       "Ingredientes": [
         "400 g macarrones",
         "100 g queso cheddar rallado",
-        "Bechamel (850 gr)",
-        "Tomate frito",
+        "{{Bechamel}} (850 gr)",
+        "{{Tomate frito}}",
         "Pimienta",
         "Sal"
       ]
@@ -2420,7 +2422,7 @@
       "Ingredientes": [
         "400 g macarrones",
         "150 g queso cheddar rallado",
-        "Bechamel (850 gr)",
+        "{{Bechamel}} (850 gr)",
         "Pimienta",
         "Sal"
       ]
@@ -2633,7 +2635,7 @@
         "1 cucharada de aceite",
         "1 cucharada pequeña de levadura",
         "Agua (un poco menos de medio vaso) Muy importante que esté templada",
-        "Tomate frito",
+        "{{Tomate frito}}",
         "Queso rallado",
         "Jamón york",
         "Ingredientes al gusto",
@@ -3039,7 +3041,9 @@
     "category": "main",
     "time": "20",
     "portions": "4",
-    "collections": [],
+    "collections": [
+      "recetas estrella"
+    ],
     "subgroup": "Purés y sopas",
     "image": "/images/recipes/salmorejo.webp",
     "date": "2/05/2019",
@@ -3151,9 +3155,9 @@
         "Pimentón dulce",
         "Orégano",
         "Pimienta negra molida",
-        "Sal",
         "Aceite de oliva",
-        "Una cucharada de mantequilla"
+        "Una cucharada de mantequilla",
+        "Sal"
       ]
     },
     "difficulty": "Fácil",
@@ -3211,12 +3215,14 @@
     "ingredients": {
       "Ingredientes": [
         "Una cebolla",
-        "Dos dientes de ajo.",
+        "Dos dientes de ajo",
         "Maizena",
-        "Un vaso de tomate frito (casero)",
+        "Un vaso de {{tomate frito}} (casero)",
         "Un vaso de vino blanco",
         "Un vaso de agua",
-        "Sal, pimienta y nuez moscada."
+        "Nuez moscada",
+        "Pimienta",
+        "Sal"
       ]
     },
     "difficulty": "Fácil",
@@ -3316,7 +3322,9 @@
     "category": "siders",
     "time": "40",
     "portions": "",
-    "collections": [],
+    "collections": [
+      "recetas estrella"
+    ],
     "subgroup": "",
     "image": "/images/recipes/pimientos-asados.webp",
     "date": "25/04/2020",
@@ -4274,7 +4282,7 @@
       "Ingredientes": [
         "400 gr macarrones",
         "1 o 1/2 cebolla",
-        "700 gr tomate frito",
+        "700 gr {{tomate frito}}",
         "200 gr chorizo",
         "50 gr jamón ibérico",
         "Orégano",
@@ -4685,9 +4693,8 @@
     },
     "ingredients": {
       "Ingredientes": [
-        "Una batata",
-        "Dos cucharadas de mantequilla",
-        "Sal",
+        "1 batata",
+        "2 cucharadas de mantequilla",
         "Panceta (tiene que ser de Soria)"
       ]
     },
@@ -4719,7 +4726,7 @@
     },
     "ingredients": {
       "Ingredientes": [
-        "Una plancha de hojaldre",
+        "1 plancha de hojaldre",
         "Azúcar"
       ]
     },
@@ -4816,15 +4823,15 @@
     },
     "ingredients": {
       "Ingredientes": [
-        "114g mantequilla",
-        "100g azúcar blanco",
-        "110g azúcar moreno",
+        "114 g mantequilla",
+        "100 g azúcar blanco",
+        "110 g azúcar moreno",
         "1 huevo",
-        "160g harina",
-        "100g pepitas de chocolate",
-        "1tsp vainilla",
-        "1/2tsp bicarbonato sódico",
-        "1/2tsp sal"
+        "160 g harina",
+        "100 g pepitas de chocolate",
+        "1 tsp vainilla",
+        "1/2 tsp bicarbonato sódico",
+        "1/2 tsp sal"
       ]
     },
     "difficulty": "Fácil",
@@ -4856,24 +4863,24 @@
     },
     "ingredients": {
       "Ingredientes": [
-        "230g calabaza asada (variedad violín o cacahuete)",
-        "145g harina (160 g harina sin gluten scharr bizcochos)",
+        "230 g calabaza asada (variedad violín o cacahuete)",
+        "145 g harina (160 g harina sin gluten scharr bizcochos)",
         "2 huevos",
-        "100g azúcar moreno",
-        "65g azúcar blanco",
-        "80g aceite (125g si se ha usado harina sin gluten)",
+        "100 g azúcar moreno",
+        "65 g azúcar blanco",
+        "80 g aceite (125g si se ha usado harina sin gluten)",
         "1/2 cucharadita vainilla liquida",
-        "100g chocolate chips",
-        "3g bicarbonato",
-        "4g levadura",
-        "4g canela en polvo",
-        "2g jengibre en polvo",
-        "2g nuez moscada en polvo",
+        "100 g chocolate chips",
+        "3 g bicarbonato",
+        "4 g levadura",
+        "4 g canela en polvo",
+        "2 g jengibre en polvo",
+        "2 g nuez moscada en polvo",
         "1/2 cucharadita clavo en polvo",
         "3g sal"
       ]
     },
-    "difficulty": "Fácil",
+    "difficulty": "Medio",
     "category": "desserts",
     "time": "90",
     "portions": "12",
@@ -4936,11 +4943,11 @@
     },
     "ingredients": {
       "Ingredientes": [
-        "Tres/cuatro costillas de ternera",
+        "3-4 costillas de ternera",
         "1 cebolla grande",
         "⁠2 dientes de ajo",
         "4 zanahorias",
-        "Cuatro/cinco cucharadas de salsa de tomate",
+        "4-5 cucharadas de salsa de tomate",
         "⁠800 g de caldo de carne",
         "1 vaso de vino tinto",
         "500 g de arroz",
@@ -5093,7 +5100,7 @@
         "2 zanahorias",
         "1 cebolla",
         "2 dientes de ajo",
-        "1 bote de tomate frito",
+        "1 bote de {{tomate frito}}",
         "1 vaso de vino tinto o cerveza",
         "1 cucharada de harina o maicena",
         "Pimienta",
@@ -5389,7 +5396,7 @@
         "1 pimiento rojo",
         "2 pimientos verdes",
         "1 cebolla",
-        "1/2 bote de tomate frito",
+        "1/2 bote de {{tomate frito}}",
         "2 huevos duros",
         "2 dientes de ajo",
         "1/2 cucharadita de pimentón dulce",
@@ -5676,7 +5683,7 @@
         "16 obleas para empanadillas",
         "2 huevos",
         "150 g de atún en aceite",
-        "200 ml de tomate frito",
+        "200 ml de {{tomate frito}}",
         "1 patata pequeña",
         "1 cebolleta",
         "1/2 pimiento verde",

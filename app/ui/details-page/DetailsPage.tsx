@@ -1,5 +1,6 @@
 'use client'
 import Image from 'next/image'
+import Link from 'next/link'
 import {
   recipeWrapper,
   recipeWrapperMobile,
@@ -14,6 +15,7 @@ import {
   groupTitle,
   bulletList,
   bulletItem,
+  ingredientLink,
   stepList,
   stepItem,
   stepNum,
@@ -30,6 +32,7 @@ import { FavoriteButton } from '../favorites/FavoriteButton'
 import { favSlot } from '../favorites/styles.css'
 import { FeaturedBadge } from '../featured/FeaturedBadge'
 import { isFeatured } from '@/lib/featured'
+import { parseIngredient } from '@/lib/ingredientLinks'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { DetailsPageAnimations } from '../animations/DetailsPageAnimations'
 import { BLUR_DATA_URL } from '@/lib/image'
@@ -70,7 +73,15 @@ const ListedItems = ({
               <ul className={bulletList}>
                 {list.map((item, i) => (
                   <li className={bulletItem} key={i}>
-                    {item}
+                    {parseIngredient(item).map((seg, j) =>
+                      seg.href ? (
+                        <Link key={j} href={seg.href} className={ingredientLink}>
+                          {seg.text}
+                        </Link>
+                      ) : (
+                        <span key={j}>{seg.text}</span>
+                      )
+                    )}
                   </li>
                 ))}
               </ul>
@@ -155,7 +166,6 @@ const DetailsPage = ({ recipe }: DetailsPageType) => {
       <DetailsPageAnimations>
         <div className={recipeWrapper}>
           <div className={leftColumn}>
-            <BackButton fallbackHref={`/recipes/${category}`} />
             <div className={recipeTitle}>{title.toUpperCase()}</div>
             <Information recipe={recipe} servings={servings} />
             <CollectionTags recipe={recipe[0]} />

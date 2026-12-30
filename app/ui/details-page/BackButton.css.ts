@@ -34,11 +34,11 @@ export const backButton = style({
 // de la columna).
 export const backButtonOverlay = style({
   position: 'absolute',
-  top: 12,
-  left: 12,
+  top: 10,
+  left: 10,
   zIndex: 3,
-  width: 40,
-  height: 40,
+  width: 36,
+  height: 36,
   display: 'none',
   alignItems: 'center',
   justifyContent: 'center',
