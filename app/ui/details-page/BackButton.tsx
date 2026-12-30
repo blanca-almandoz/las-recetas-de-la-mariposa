@@ -1,13 +1,21 @@
 'use client'
 import { useRouter } from 'next/navigation'
-import { backButton } from './BackButton.css'
+import { backButton, backButtonOverlay } from './BackButton.css'
 
 type BackButtonProps = {
   /** Adónde ir si no hay página anterior en el historial (por ejemplo, si se abrió el enlace directo). */
   fallbackHref: string
+  /**
+   * 'inline' (por defecto): flecha verde encima de la columna (desktop).
+   * 'overlay': círculo blanco sobre la foto; solo se ve en móvil.
+   */
+  variant?: 'inline' | 'overlay'
 }
 
-export const BackButton = ({ fallbackHref }: BackButtonProps) => {
+export const BackButton = ({
+  fallbackHref,
+  variant = 'inline',
+}: BackButtonProps) => {
   const router = useRouter()
 
   const handleBack = () => {
@@ -21,7 +29,7 @@ export const BackButton = ({ fallbackHref }: BackButtonProps) => {
   return (
     <button
       type="button"
-      className={backButton}
+      className={variant === 'overlay' ? backButtonOverlay : backButton}
       onClick={handleBack}
       aria-label="Atrás"
     >

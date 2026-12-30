@@ -28,3 +28,41 @@ export const backButton = style({
     },
   },
 })
+
+// Variante "overlay": círculo blanco sobre la foto, arriba a la izquierda.
+// Oculta por defecto; solo aparece en móvil (en desktop la flecha va encima
+// de la columna).
+export const backButtonOverlay = style({
+  position: 'absolute',
+  top: 12,
+  left: 12,
+  zIndex: 3,
+  width: 40,
+  height: 40,
+  display: 'none',
+  alignItems: 'center',
+  justifyContent: 'center',
+  border: 'none',
+  borderRadius: '50%',
+  // Fondo translúcido y desenfocado: más suave sobre la foto que un blanco sólido.
+  backgroundColor: 'rgba(255, 255, 255, 0.55)',
+  backdropFilter: 'blur(6px)',
+  WebkitBackdropFilter: 'blur(6px)',
+  color: vars.color.body,
+  cursor: 'pointer',
+  boxShadow: '0 1px 4px rgba(41, 45, 68, 0.14)',
+  '@media': {
+    'screen and (max-width: 767px)': {
+      display: 'inline-flex',
+    },
+  },
+  selectors: {
+    '&:hover': {
+      backgroundColor: 'rgba(255, 255, 255, 0.75)',
+    },
+    '&:focus-visible': {
+      outline: `2px solid ${vars.color.primary.dark}`,
+      outlineOffset: 2,
+    },
+  },
+})

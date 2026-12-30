@@ -1,7 +1,9 @@
 import { style } from '@vanilla-extract/css'
 
-// Insignia de receta estrella: estrella dorada sobre círculo blanco, arriba a la
-// izquierda de la imagen (el corazón de favorito va a la derecha).
+// Insignia de receta estrella: estrella dorada sobre círculo blanco.
+// En desktop va arriba a la izquierda de la imagen (el corazón de favorito va
+// arriba a la derecha). En móvil la esquina superior izquierda la ocupa la
+// flecha de "Atrás", así que la estrella baja a la esquina inferior izquierda.
 export const featuredBadge = style({
   position: 'absolute',
   top: 10,
@@ -15,4 +17,11 @@ export const featuredBadge = style({
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
+  '@media': {
+    'screen and (max-width: 767px)': {
+      top: 'auto',
+      bottom: 12,
+      left: 12,
+    },
+  },
 })

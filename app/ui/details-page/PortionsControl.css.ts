@@ -10,6 +10,14 @@ export const portionsControl = style({
   borderRadius: 999,
   // Verde suave: el mismo aire que el verde de marca pero menos saturado.
   backgroundColor: vars.color.primary.soft,
+  '@media': {
+    // En móvil la barra ocupa todo el ancho y los círculos se reparten por ella.
+    'screen and (max-width: 767px)': {
+      width: '100%',
+      alignSelf: 'stretch',
+      marginTop: 4,
+    },
+  },
 })
 
 export const portionsLabel = style({
@@ -21,6 +29,14 @@ export const portionsLabel = style({
 export const optionGroup = style({
   display: 'flex',
   gap: 6,
+  '@media': {
+    // En móvil ocupa el espacio restante y reparte los círculos a lo ancho.
+    'screen and (max-width: 767px)': {
+      flex: 1,
+      justifyContent: 'space-between',
+      gap: 0,
+    },
+  },
 })
 
 export const optionButton = style({

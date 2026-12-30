@@ -17,11 +17,15 @@ import {
   stepList,
   stepItem,
   stepNum,
+  groupHeaderGap,
+  mobileWhiteBand,
+  mobileHeaderStack,
 } from './styles.css'
 import { DetailsPageType, ListedItemsType } from '@/lib/types'
 import { Information } from './Information'
 import { PortionsControl } from './PortionsControl'
 import { BackButton } from './BackButton'
+import { CollectionTags } from '../collections/CollectionTags'
 import { FavoriteButton } from '../favorites/FavoriteButton'
 import { favSlot } from '../favorites/styles.css'
 import { FeaturedBadge } from '../featured/FeaturedBadge'
@@ -45,25 +49,32 @@ const ListedItems = ({
     <div className={listGroups}>
       {Object.entries(items).map(([title, list]) => (
         <div key={title}>
-          <h3 className={groupTitle}>{title}</h3>
-          {variant === 'steps' ? (
-            <ol className={stepList}>
-              {list.map((item, i) => (
-                <li className={stepItem} key={i}>
-                  <span className={stepNum}>{i + 1}</span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ol>
-          ) : (
-            <ul className={bulletList}>
-              {list.map((item, i) => (
-                <li className={bulletItem} key={i}>
-                  {item}
-                </li>
-              ))}
-            </ul>
-          )}
+          <h3
+            className={
+              list.length === 0 ? `${groupTitle} ${groupHeaderGap}` : groupTitle
+            }
+          >
+            {title}
+          </h3>
+          {list.length > 0 &&
+            (variant === 'steps' ? (
+              <ol className={stepList}>
+                {list.map((item, i) => (
+                  <li className={stepItem} key={i}>
+                    <span className={stepNum}>{i + 1}</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ol>
+            ) : (
+              <ul className={bulletList}>
+                {list.map((item, i) => (
+                  <li className={bulletItem} key={i}>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            ))}
         </div>
       ))}
     </div>
@@ -106,6 +117,8 @@ const DetailsPage = ({ recipe }: DetailsPageType) => {
   const ImageComponent = () => (
     <div className={recipeWrapperImage}>
       <div className={recipeContentImage} style={{ position: 'relative' }}>
+        {/* Flecha atrás sobre la foto (solo móvil; en desktop va encima de la columna). */}
+        <BackButton variant="overlay" fallbackHref={`/recipes/${category}`} />
         {isFeatured(id) && <FeaturedBadge />}
         <Image
           src={image || '/images/default.svg'}
@@ -145,6 +158,7 @@ const DetailsPage = ({ recipe }: DetailsPageType) => {
             <BackButton fallbackHref={`/recipes/${category}`} />
             <div className={recipeTitle}>{title.toUpperCase()}</div>
             <Information recipe={recipe} servings={servings} />
+            <CollectionTags recipe={recipe[0]} />
             <div
               style={{
                 flexGrow: 1,
@@ -154,7 +168,6 @@ const DetailsPage = ({ recipe }: DetailsPageType) => {
                   ? 'flex-start'
                   : 'space-between',
                 gap: 24,
-                marginTop: 8,
               }}
             >
               {ingredientsBlock}
@@ -170,19 +183,28 @@ const DetailsPage = ({ recipe }: DetailsPageType) => {
       {/* MOBILE */}
       <DetailsPageAnimations>
         <div className={recipeWrapperMobile}>
-          <div className="px-6 md:px-8">
-            <BackButton fallbackHref={`/recipes/${category}`} />
-            <div className={recipeTitle}>{title.toUpperCase()}</div>
-            <Information recipe={recipe} servings={servings} />
-          </div>
+          {/* Foto grande, con la flecha atrás, la estrella y el favorito dentro. */}
           <div>
             <ImageComponent />
           </div>
-          <div className="px-6 md:px-8">
-            {ingredientsBlock}
+          {/* Cabecera sobre el fondo de la página (gris muy claro): nombre, datos
+              y comensales. */}
+          <div className={`px-6 md:px-8 ${mobileHeaderStack}`}>
+            <div className={recipeTitle}>{title.toUpperCase()}</div>
+            <Information recipe={recipe} servings={servings} />
+            {canScale && (
+              <PortionsControl value={servings} onChange={setServings} />
+            )}
           </div>
-          <div className="px-6 md:px-8">
+          {/* Ingredientes y pasos sobre una banda BLANCA a sangre, con divider
+              arriba y abajo. */}
+          <div className={mobileWhiteBand}>
+            <ListedItems items={scaledIngredients} />
             <ListedItems items={steps} variant="steps" />
+          </div>
+          {/* También en, sobre el fondo de la página (sin banda, sin rectángulo). */}
+          <div className="px-6 md:px-8">
+            <CollectionTags recipe={recipe[0]} />
           </div>
         </div>
       </DetailsPageAnimations>

@@ -23,14 +23,17 @@ export const recipeWrapperMobile = style({
   gap: 24,
   '@media': {
     'screen and (max-width: 767px)': {
-      // Con el padding de 64 px del wrapper global, esto deja ~8 px entre la barra y "Atrás".
-      marginTop: -44,
+      // Anula el paddingTop (64 px) del wrapper global: la foto queda pegada al header.
+      marginTop: -64,
       // Separación más ajustada entre secciones (texto ↔ foto ↔ ingredientes) en móvil.
       gap: 14,
+      // Sin espacio sobrante entre "También en" y el footer.
+      paddingBottom: 0,
     },
-    // En móvil el wrapper global tiene 24 px de padding superior: 24 - 16 = 8 px.
+    // En móvil el wrapper global tiene 24 px de padding superior: -24 lo anula para
+    // que la foto quede pegada al header (sin franja blanca encima).
     'screen and (max-width: 639px)': {
-      marginTop: -16,
+      marginTop: -24,
     },
     'screen and (min-width: 768px)': {
       display: 'none',
@@ -69,9 +72,35 @@ export const recipeContentImage = style({
   '@media': {
     'screen and (max-width: 639px)': {
       width: '100%',
-      height: 229,
+      height: 320,
     },
   },
+})
+
+// Móvil: el fondo de la página ya es gris muy claro (utility[100] = #FAFAFA), así
+// que "lo clarito" lo da el propio fondo. Los ingredientes y los pasos van sobre
+// una banda BLANCA a sangre (como la foto), con un divider arriba y otro abajo.
+// La cabecera y "También en" se quedan sobre el fondo de la página, sin banda, por
+// lo que no queda ningún rectángulo gris entre "También en" y el footer.
+export const mobileWhiteBand = style({
+  backgroundColor: vars.color.white,
+  borderTop: `1px solid ${vars.color.utility[200]}`,
+  borderBottom: `1px solid ${vars.color.utility[200]}`,
+  paddingTop: 24,
+  paddingBottom: 28,
+  paddingLeft: 24,
+  paddingRight: 24,
+  display: 'flex',
+  flexDirection: 'column',
+  // Separación algo mayor entre la sección de ingredientes y la de preparación.
+  gap: 36,
+})
+
+// Cabecera móvil (nombre + datos + comensales) apilada con separación uniforme.
+export const mobileHeaderStack = style({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: 14,
 })
 
 export const recipeWrapperImage = style({
@@ -121,6 +150,24 @@ export const groupTitle = style({
   margin: '0 0 12px',
   paddingBottom: 7,
   borderBottom: `1px solid ${vars.color.utility[200]}`,
+  '@media': {
+    // En móvil, los títulos de "Ingredientes" y "Preparación" sin margen ni
+    // padding (el título va pegado a su lista).
+    'screen and (max-width: 767px)': {
+      margin: 0,
+      paddingBottom: 0,
+    },
+  },
+})
+
+// Móvil: cabeceras de sección vacías ("Ingredientes", "Preparación") con un poco
+// de aire por debajo, antes del primer subgrupo.
+export const groupHeaderGap = style({
+  '@media': {
+    'screen and (max-width: 767px)': {
+      marginBottom: 4,
+    },
+  },
 })
 
 export const bulletList = style({
@@ -130,6 +177,12 @@ export const bulletList = style({
   display: 'flex',
   flexDirection: 'column',
   gap: 9,
+  '@media': {
+    // En móvil, 8px entre el título del grupo y su lista.
+    'screen and (max-width: 767px)': {
+      marginTop: 8,
+    },
+  },
 })
 
 export const bulletItem = style({
@@ -159,6 +212,12 @@ export const stepList = style({
   display: 'flex',
   flexDirection: 'column',
   gap: 14,
+  '@media': {
+    // En móvil, 8px entre el título del grupo y su lista.
+    'screen and (max-width: 767px)': {
+      marginTop: 8,
+    },
+  },
 })
 
 export const stepItem = style({
@@ -192,7 +251,6 @@ export const infoRow = style({
   flexWrap: 'wrap',
   gap: 14,
   marginTop: 12,
-  marginBottom: 4,
   // Ocultar la barra de scroll que aparece en móvil cuando la línea no cabe entera.
   scrollbarWidth: 'none',
   selectors: {
@@ -207,6 +265,11 @@ export const infoRow = style({
       flexWrap: 'nowrap',
       overflowX: 'auto',
       gap: 9,
+    },
+    // En la cabecera móvil el espaciado lo marca el `gap` de la banda, así que la
+    // línea de datos no añade margen propio.
+    'screen and (max-width: 767px)': {
+      marginTop: 0,
     },
   },
 })
