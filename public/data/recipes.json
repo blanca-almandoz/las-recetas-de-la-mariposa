@@ -5764,8 +5764,16 @@
         "Remover de vez en cuando."
       ],
       "Puré de patata": [
-        "Lavamos y ponemos a hervir las patatas durante aproximadamente 30 minutos. Una vez hechas, las pelamos y machacamos. Le añadimos dos cucharadas de mantequilla y la sal.",
-        "[Gajos de pera"
+        "Lavamos y ponemos a hervir las patatas durante aproximadamente 30 minutos. Una vez hechas, las pelamos y machacamos. Le añadimos dos cucharadas de mantequilla y la sal."
+      ],
+      "Gajos de pera": [
+        "Cortamos las dos peras en gajos, las pelamos y eliminamos las pepitas. Las ponemos a fuego muy suave con dos cucharadas de mantequilla. En 10 minutos estarán hechas."
+      ],
+      "Confit de pato": [
+        "Se compra ya cocinado en su grasa. Solo hay que calentarlo en el horno durante unos 12 minutos a 200/220º hasta que la piel se dore."
+      ],
+      "Emplatado": [
+        "Emplatar el confit junto con el puré de patata utilizando un molde para darle forma, las peras y la salsa de arándanos."
       ]
     },
     "ingredients": {
