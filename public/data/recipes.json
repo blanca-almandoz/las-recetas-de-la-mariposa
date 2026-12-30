@@ -22,7 +22,7 @@
     "time": "60",
     "portions": "6",
     "collections": [
-      "Cenas ligeras"
+      "cenas ligeras"
     ],
     "subgroup": "",
     "image": "/images/recipes/alcachofas.webp",
@@ -57,7 +57,7 @@
     "time": "60",
     "portions": "4",
     "collections": [
-      "Cenas ligeras"
+      "cenas ligeras"
     ],
     "subgroup": "",
     "image": "/images/recipes/brecol.webp",
@@ -192,7 +192,7 @@
     "time": "20",
     "portions": "6",
     "collections": [
-      "Navidad"
+      "navidad"
     ],
     "subgroup": "",
     "image": "/images/recipes/coctail-langostinos.webp",
@@ -586,7 +586,7 @@
     "time": "10",
     "portions": "",
     "collections": [
-      "Cenas ligeras"
+      "cenas ligeras"
     ],
     "subgroup": "",
     "image": "/images/recipes/tostadas-con-jamon.webp",
@@ -649,7 +649,7 @@
     "time": "60",
     "portions": "",
     "collections": [
-      "Navidad"
+      "navidad"
     ],
     "subgroup": "",
     "image": "/images/recipes/brunch-reyes.webp",
@@ -936,7 +936,7 @@
     "time": "75",
     "portions": "8",
     "collections": [
-      "Receta estrella"
+      "recetas estrella"
     ],
     "subgroup": "Carnes y aves",
     "image": "/images/recipes/albondigas.webp",
@@ -1047,7 +1047,7 @@
     "time": "180",
     "portions": "4",
     "collections": [
-      "Navidad"
+      "navidad"
     ],
     "subgroup": "Carnes y aves",
     "image": "/images/recipes/cordero.webp",
@@ -1218,7 +1218,7 @@
     "time": "15",
     "portions": "4",
     "collections": [
-      "Cenas ligeras"
+      "cenas ligeras"
     ],
     "subgroup": "Carnes y aves",
     "image": "/images/recipes/steak-tartar.webp",
@@ -1434,7 +1434,7 @@
     "time": "480",
     "portions": "20",
     "collections": [
-      "Navidad"
+      "navidad"
     ],
     "subgroup": "Carnes y aves",
     "image": "/images/recipes/pavo-navidad.webp",
@@ -1467,7 +1467,7 @@
     "time": "80",
     "portions": "6",
     "collections": [
-      "Cenas ligeras"
+      "cenas ligeras"
     ],
     "subgroup": "Carnes y aves",
     "image": "/images/recipes/pollo-aburrido.webp",
@@ -1513,7 +1513,7 @@
     "time": "120",
     "portions": "6",
     "collections": [
-      "Navidad"
+      "navidad"
     ],
     "subgroup": "Carnes y aves",
     "image": "/images/recipes/roastbeef.webp",
@@ -1552,7 +1552,7 @@
     "time": "60",
     "portions": "6",
     "collections": [
-      "Navidad"
+      "navidad"
     ],
     "subgroup": "Extranjeros",
     "image": "/images/recipes/tartiflette.webp",
@@ -1591,7 +1591,7 @@
     "time": "60",
     "portions": "6",
     "collections": [
-      "Navidad"
+      "navidad"
     ],
     "subgroup": "Pescados",
     "image": "/images/recipes/pimientos-rellenos.webp",
@@ -1700,7 +1700,7 @@
     "time": "20",
     "portions": "",
     "collections": [
-      "Cenas ligeras"
+      "cenas ligeras"
     ],
     "subgroup": "Pescados",
     "image": "/images/recipes/pescadito-basico.webp",
@@ -1891,7 +1891,7 @@
     "time": "240",
     "portions": "",
     "collections": [
-      "Navidad"
+      "navidad"
     ],
     "subgroup": "Guisos",
     "image": "/images/recipes/rabo-de-toro.webp",
@@ -2092,7 +2092,7 @@
     "time": "90",
     "portions": "4",
     "collections": [
-      "Receta estrella"
+      "recetas estrella"
     ],
     "subgroup": "Guisos",
     "image": "/images/recipes/patatas-riojanas.webp",
@@ -2682,7 +2682,7 @@
     "time": "30",
     "portions": "",
     "collections": [
-      "Navidad"
+      "navidad"
     ],
     "subgroup": "Pescados",
     "image": "/images/recipes/salmon-ahumado.webp",
@@ -2758,7 +2758,7 @@
     "time": "90",
     "portions": "4",
     "collections": [
-      "Navidad"
+      "navidad"
     ],
     "subgroup": "Purés y sopas",
     "image": "/images/recipes/sopa-marisco.webp",
@@ -2864,7 +2864,7 @@
     "time": "30",
     "portions": "4",
     "collections": [
-      "Cenas ligeras"
+      "cenas ligeras"
     ],
     "subgroup": "Purés y sopas",
     "image": "/images/recipes/sopa-tomate.webp",
@@ -2898,7 +2898,7 @@
     "time": "30",
     "portions": "4",
     "collections": [
-      "Cenas ligeras"
+      "cenas ligeras"
     ],
     "subgroup": "Purés y sopas",
     "image": "/images/recipes/crema.webp",
@@ -2935,7 +2935,7 @@
     "time": "30",
     "portions": "",
     "collections": [
-      "Cenas ligeras"
+      "cenas ligeras"
     ],
     "subgroup": "Purés y sopas",
     "image": "/images/recipes/pure-10.webp",
@@ -2972,7 +2972,7 @@
     "time": "30",
     "portions": "4",
     "collections": [
-      "Cenas ligeras"
+      "cenas ligeras"
     ],
     "subgroup": "Purés y sopas",
     "image": "/images/recipes/crema-esparragos.webp",
@@ -3008,7 +3008,7 @@
     "time": "30",
     "portions": "",
     "collections": [
-      "Cenas ligeras"
+      "cenas ligeras"
     ],
     "subgroup": "Purés y sopas",
     "image": "/images/recipes/pure-calabacin.webp",
@@ -3525,7 +3525,7 @@
     "time": "60",
     "portions": "10",
     "collections": [
-      "Receta estrella"
+      "recetas estrella"
     ],
     "subgroup": "",
     "image": "/images/recipes/brownie.webp",
@@ -3590,7 +3590,7 @@
     "time": "40",
     "portions": "12",
     "collections": [
-      "Navidad"
+      "navidad"
     ],
     "subgroup": "",
     "image": "/images/recipes/mousse-chocolate.webp",
@@ -3712,7 +3712,7 @@
     "time": "90",
     "portions": "",
     "collections": [
-      "Receta estrella"
+      "recetas estrella"
     ],
     "subgroup": "",
     "image": "/images/recipes/tarta-zanahoria2.webp",
@@ -3823,7 +3823,7 @@
     "time": "120",
     "portions": "",
     "collections": [
-      "Navidad"
+      "navidad"
     ],
     "subgroup": "",
     "image": "/images/recipes/trufas.webp",
@@ -3952,7 +3952,8 @@
         "Dejar hervir 2-3 minutos y añadir las carrilleras.",
         "Añadir el laurel y dos vasos de agua hasta cubrir las carrilleras.",
         "Tapar la olla, esperar a que salgan las dos anillas y mantener a fuego medio durante 45 minutos.",
-        "Pasado el tiempo, sacar las carrilleras y triturar la salsa. Si está muy clarita, dejar reducir."
+        "Pasado el tiempo, sacar las carrilleras y triturar la salsa. Si está muy clarita, dejar reducir.",
+        "Servir con puré de patata y manzana."
       ]
     },
     "ingredients": {
@@ -3972,9 +3973,7 @@
     "category": "main",
     "time": "120",
     "portions": "4",
-    "collections": [
-      "Servir con puré de patata y manzana"
-    ],
+    "collections": [],
     "subgroup": "Carnes y aves",
     "image": "/images/recipes/carilleras.webp",
     "date": "25/04/2020",
@@ -4188,7 +4187,7 @@
     "time": "120",
     "portions": "2",
     "collections": [
-      "Navidad"
+      "navidad"
     ],
     "subgroup": "Pescados",
     "image": "/images/recipes/salmon-wellington.webp",
@@ -4223,7 +4222,7 @@
     "time": "15",
     "portions": "4",
     "collections": [
-      "Navidad"
+      "navidad"
     ],
     "subgroup": "",
     "image": "/images/recipes/salsa-tartara.webp",
@@ -4331,7 +4330,7 @@
     "time": "30",
     "portions": "4",
     "collections": [
-      "Cenas ligeras"
+      "cenas ligeras"
     ],
     "subgroup": "",
     "image": "/images/recipes/judias-verdes.webp",
@@ -4501,7 +4500,7 @@
     "time": "180",
     "portions": "2",
     "collections": [
-      "Navidad"
+      "navidad"
     ],
     "subgroup": "Carnes y aves",
     "image": "/images/recipes/boeuf-bourguignon.webp",
@@ -4638,7 +4637,7 @@
     "time": "250",
     "portions": "4",
     "collections": [
-      "Cenas ligeras"
+      "cenas ligeras"
     ],
     "subgroup": "Purés y sopas",
     "image": "/images/recipes/caldo.webp",
@@ -4921,7 +4920,7 @@
     "time": "15",
     "portions": "2",
     "collections": [
-      "Cenas ligeras"
+      "cenas ligeras"
     ],
     "subgroup": "Pescados",
     "image": "/images/recipes/tartar-salmon.webp",
@@ -5146,7 +5145,7 @@
     "time": "60",
     "portions": "5",
     "collections": [
-      "Navidad"
+      "navidad"
     ],
     "subgroup": "Pescados",
     "image": "/images/recipes/lubina.webp",
@@ -5182,8 +5181,7 @@
     "time": "120",
     "portions": "4",
     "collections": [
-      "Cenas ligeras",
-      "Receta estrella"
+      "cenas ligeras"
     ],
     "subgroup": "Purés y sopas",
     "image": "/images/recipes/sopa-sana.webp",
@@ -5450,7 +5448,7 @@
     "time": "90",
     "portions": "10",
     "collections": [
-      "Cenas ligeras"
+      "cenas ligeras"
     ],
     "subgroup": "",
     "image": "/images/recipes/quiche-calabacin.webp",
@@ -5748,7 +5746,7 @@
     "time": "120",
     "portions": "6",
     "collections": [
-      "Navidad"
+      "navidad"
     ],
     "subgroup": "",
     "image": "/images/recipes/pastel-lubina.webp",
@@ -5772,7 +5770,7 @@
     "time": "",
     "portions": "",
     "collections": [
-      "Navidad"
+      "navidad"
     ],
     "subgroup": "carnes y aves",
     "image": "/images/recipes/confit-pato.webp",
