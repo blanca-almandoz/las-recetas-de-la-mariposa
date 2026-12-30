@@ -130,7 +130,7 @@ const DetailsPage = ({ recipe }: DetailsPageType) => {
       <div className={recipeContentImage} style={{ position: 'relative' }}>
         {/* Flecha atrás sobre la foto (solo móvil; en desktop va encima de la columna). */}
         <BackButton variant="overlay" fallbackHref={`/recipes/${category}`} />
-        {isFeatured(id) && <FeaturedBadge />}
+        {isFeatured(id) && <FeaturedBadge withBackButton />}
         <Image
           src={image || '/images/default.svg'}
           width={0}

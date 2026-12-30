@@ -9,6 +9,25 @@ export const bar = style({
   padding: '22px 16px 16px',
   backgroundColor: vars.color.white,
   borderBottom: `1px solid ${vars.color.utility[200]}`,
+  position: 'sticky',
+  top: 0,
+  zIndex: 20,
+  transition: 'transform .25s ease',
+  '@media': {
+    '(prefers-reduced-motion: reduce)': {
+      transition: 'none',
+    },
+  },
+})
+
+export const barHidden = style({
+  transform: 'translateY(-100%)',
+  selectors: {
+    // Si se navega con teclado dentro del header, no se esconde.
+    '&:has(:focus-visible)': {
+      transform: 'none',
+    },
+  },
 })
 
 export const brand = style({

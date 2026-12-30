@@ -1,8 +1,18 @@
-import { featuredBadge } from './styles.css'
+import clsx from 'clsx'
+import { featuredBadge, featuredBadgeWithBack } from './styles.css'
 
 // Insignia dorada que marca una receta como "estrella".
-export const FeaturedBadge = () => (
-  <span className={featuredBadge} title="Receta estrella" aria-label="Receta estrella">
+// withBackButton: la foto lleva la flecha de "Atrás" (detalle en móvil).
+export const FeaturedBadge = ({
+  withBackButton = false,
+}: {
+  withBackButton?: boolean
+}) => (
+  <span
+    className={clsx(featuredBadge, withBackButton && featuredBadgeWithBack)}
+    title="Receta estrella"
+    aria-label="Receta estrella"
+  >
     <svg
       width="20"
       height="20"

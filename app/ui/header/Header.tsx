@@ -16,7 +16,9 @@ import {
   searchInput,
   clearButton,
   wordmarkHiddenOnMobile,
+  barHidden,
 } from './styles.css'
+import { useHideOnScroll } from './useHideOnScroll'
 
 const CATEGORIES = [
   { path: 'starters', label: 'Tapas y aperitivos' },
@@ -30,6 +32,8 @@ const Header = () => {
   const inputRef = useRef<HTMLInputElement>(null)
   const router = useRouter()
   const pathname = usePathname()
+  const headerRef = useRef<HTMLElement>(null)
+  const hidden = useHideOnScroll(headerRef, pathname)
 
   const handleChange = (term: string) => {
     setValue(term)
@@ -42,7 +46,7 @@ const Header = () => {
   }
 
   return (
-    <header className={bar}>
+    <header ref={headerRef} className={hidden ? `${bar} ${barHidden}` : bar}>
       <Link href="/" className={brand} aria-label="Inicio">
         <Image className={bfly} src="/logo.svg" width={40} height={40} alt="" />
         <span

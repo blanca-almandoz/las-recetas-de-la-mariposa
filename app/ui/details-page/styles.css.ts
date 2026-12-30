@@ -7,7 +7,8 @@ export const recipeWrapper = style({
   gap: 40,
   width: '100%',
   paddingBottom: 24,
-  marginTop: 16,
+  // Solo desktop (oculto en móvil): recorta parte de los 64 px del wrapper global.
+  marginTop: -16,
   '@media': {
     'screen and (max-width: 768px)': {
       display: 'none',
