@@ -9,8 +9,7 @@ export const bar = style({
   padding: '22px 16px 16px',
   backgroundColor: vars.color.white,
   borderBottom: `1px solid ${vars.color.utility[200]}`,
-  position: 'sticky',
-  top: 0,
+  position: 'relative',
   zIndex: 20,
   transition: 'transform .25s ease',
   '@media': {
@@ -18,6 +17,12 @@ export const bar = style({
       transition: 'none',
     },
   },
+})
+
+// Solo en listados largos (ver isStickyHeader).
+export const barSticky = style({
+  position: 'sticky',
+  top: 0,
 })
 
 export const barHidden = style({

@@ -28,3 +28,19 @@ export function shouldScrollToTop(
 ) {
   return previousPath !== path && historyPath !== path
 }
+
+// Páginas con muchas recetas: categoría, colección y búsqueda.
+const LIST_PATH = /^\/(recipes\/[^/]+|coleccion\/[^/]+|search)\/?$/
+
+// Pantallas de alto a partir de las cuales el scroll se considera largo.
+export const LONG_SCROLL_SCREENS = 2
+
+export function isStickyHeader(
+  path: string,
+  pageHeight: number,
+  viewportHeight: number
+) {
+  return (
+    LIST_PATH.test(path) && pageHeight > viewportHeight * LONG_SCROLL_SCREENS
+  )
+}
