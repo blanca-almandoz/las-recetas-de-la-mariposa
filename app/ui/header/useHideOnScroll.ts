@@ -1,8 +1,13 @@
 import { RefObject, useEffect, useRef, useState } from 'react'
-import { nextHeaderState, shouldScrollToTop } from '@/lib/headerVisibility'
+import {
+  isStickyHeader,
+  nextHeaderState,
+  shouldScrollToTop,
+} from '@/lib/headerVisibility'
 
 export function useHideOnScroll(ref: RefObject<HTMLElement>, pathname: string) {
   const [hidden, setHidden] = useState(false)
+  const [sticky, setSticky] = useState(false)
   const previousPath = useRef(pathname)
   // Ruta a la que se ha llegado con Atrás/Adelante.
   const historyPath = useRef<string | null>(null)
@@ -26,6 +31,28 @@ export function useHideOnScroll(ref: RefObject<HTMLElement>, pathname: string) {
   }, [pathname])
 
   useEffect(() => {
+    const update = () =>
+      setSticky(
+        isStickyHeader(
+          pathname,
+          document.documentElement.scrollHeight,
+          window.innerHeight
+        )
+      )
+
+    // El alto cambia al filtrar, al buscar o al cargar contenido.
+    const observer = new ResizeObserver(update)
+    observer.observe(document.body)
+    window.addEventListener('resize', update)
+    update()
+
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', update)
+    }
+  }, [pathname])
+
+  useEffect(() => {
     let state = { hidden: false, lastY: window.scrollY }
     // Al cambiar de página el header vuelve a estar visible.
     setHidden(false)
@@ -42,5 +69,5 @@ export function useHideOnScroll(ref: RefObject<HTMLElement>, pathname: string) {
     return () => window.removeEventListener('scroll', onScroll)
   }, [ref, pathname])
 
-  return hidden
+  return { sticky, hidden: sticky && hidden }
 }

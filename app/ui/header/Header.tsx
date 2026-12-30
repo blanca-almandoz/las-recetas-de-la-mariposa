@@ -17,6 +17,7 @@ import {
   clearButton,
   wordmarkHiddenOnMobile,
   barHidden,
+  barSticky,
 } from './styles.css'
 import { useHideOnScroll } from './useHideOnScroll'
 
@@ -33,7 +34,7 @@ const Header = () => {
   const router = useRouter()
   const pathname = usePathname()
   const headerRef = useRef<HTMLElement>(null)
-  const hidden = useHideOnScroll(headerRef, pathname)
+  const { sticky, hidden } = useHideOnScroll(headerRef, pathname)
 
   const handleChange = (term: string) => {
     setValue(term)
@@ -46,7 +47,12 @@ const Header = () => {
   }
 
   return (
-    <header ref={headerRef} className={hidden ? `${bar} ${barHidden}` : bar}>
+    <header
+      ref={headerRef}
+      className={[bar, sticky && barSticky, hidden && barHidden]
+        .filter(Boolean)
+        .join(' ')}
+    >
       <Link href="/" className={brand} aria-label="Inicio">
         <Image className={bfly} src="/logo.svg" width={40} height={40} alt="" />
         <span
