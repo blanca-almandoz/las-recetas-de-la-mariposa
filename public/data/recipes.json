@@ -4849,7 +4849,7 @@
     "title": "Bizcocho de calabaza",
     "steps": {
       "Preparación": [
-        "Precalentar el horno a 200º para hornear la calabaza.",
+        "Precalentar el horno a 200º (calor arriba y abajo) para hornear la calabaza.",
         "Cortar la calabaza por la mitad y quitar la pulpa y las semillas. Poner las dos mitadades boca abajo en la bandeja del horno forrada con papel aluminio.",
         "Hornear durante 45 minutos. Después, con una cuchara ir vaciando la calabaza (sin piel) hasta tener la cantidad necesaria - se puede usar el resto para un puré.",
         "Mientras, en un bol, mezclar los ingredientes secos (harina, levadura, bicarbonato, canela, jengibre, clavo, nuez moscada y sal)",
@@ -5734,7 +5734,7 @@
         "Pimienta",
         "Sal"
       ],
-      "Salsa rosa:": [
+      "Salsa rosa": [
         "3 cucharadas de mayonesa",
         "Un par de gotas de salsa picante tipo Piri Piri o Tabasco",
         "1 cucharadita mostaza de Dijon (al gusto)",
@@ -5758,12 +5758,23 @@
     "id": "",
     "title": "Confit de pato con salsa de arándanos, peras caramelizadas y puré de batata",
     "steps": {
-      "Preparación": [
-        "Próximamente"
+      "Preparación": [],
+      "Salsa de arándanos": [
+        "Limpiar los arándanos y ponerlos en una cazuela junto con la miel y el zumo de limón. Poner a fuego muy suave,",
+        "Remover de vez en cuando."
+      ],
+      "Puré de patata": [
+        "Lavamos y ponemos a hervir las patatas durante aproximadamente 30 minutos. Una vez hechas, las pelamos y machacamos. Le añadimos dos cucharadas de mantequilla y la sal.",
+        "[Gajos de pera"
       ]
     },
     "ingredients": {
-      "Ingredientes": []
+      "Ingredientes": [],
+      "Salsa de arándanos": [
+        "200 g de arándanos",
+        "Jugo de 1 limón",
+        "2 cucharadas de miel"
+      ]
     },
     "difficulty": "Medio",
     "category": "main",
